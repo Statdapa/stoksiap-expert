@@ -1,0 +1,18 @@
+{
+  "name": "stok-siap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Perencanaan belanja katering dari revisi pesanan",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "prestart": "npm run build",
+    "start": "node dist/StokSiap-Server.cjs",
+    "pretest": "npm run build",
+    "test": "node tests/katalog.cjs && node tests/agent.cjs && node tests/revisi.cjs && node tests/pembelian.cjs && node tests/tujuan.cjs && node tests/pesanan.cjs && node tests/inggris.cjs",
+    "precheck:groq": "npm run build",
+    "check:groq": "node dist/StokSiap-Server.cjs --cek-groq"
+  }
+}

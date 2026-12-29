@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="id" data-view="pc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#351f2f">
+<script data-bahasa>
+  // Bahasa ditentukan sebelum isi halaman terlihat. Alamat dengan ?lang mengalahkan pilihan yang tersimpan.
+  {
+    let language = new URLSearchParams(location.search).get('lang');
+    try { if (language !== 'id' && language !== 'en') language = localStorage.getItem('stok-siap.home.language'); }
+    catch { /* Tanpa penyimpanan, halaman memakai bahasa Indonesia. */ }
+    if (language === 'en') {
+      document.documentElement.lang = 'en';
+      document.documentElement.dataset.translating = '';
+    }
+  }
+</script>
+<link rel="icon" href="StokSiap-Icon-192.png" type="image/png">
+<link rel="manifest" href="StokSiap.webmanifest">
+<meta name="description" content="Susun dan sesuaikan rencana belanja katering dengan Agen Belanja StokSiap Expert.">
+<title>StokSiap Expert | Agen Belanja</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f3eb; --card: #fffcf7; --ink: #291e22; --sub: #6c5963;
+    --plum: #351f2f; --line: #e8dcd4; --lime: #def290; --moss: #384928;
+    --display: Georgia, 'Times New Roman', serif;
+    font-family: 'Segoe UI', Aptos, system-ui, sans-serif;
+    @@PHOTOS@@
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); }
+  /* Teks Indonesia tidak sempat terlihat sebelum diterjemahkan. Halaman tetap muncul jika skripnya gagal. */
+  [data-translating] body { visibility: hidden; animation: show-page 0s 3s forwards; }
+  @keyframes show-page { to { visibility: visible; } }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  a { color: inherit; }
+  button, input, textarea { font: inherit; }
+  button, summary { cursor: pointer; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #a03b68; outline-offset: 3px; }
+  /* Panel ini menerima fokus lewat skrip atau tautan, bukan kontrol yang bisa ditekan. */
+  section[tabindex="-1"]:focus, aside[tabindex="-1"]:focus { outline: none; }
+  .wrap { width: min(1270px, calc(100% - 64px)); margin-inline: auto; }
+  .skip { position: absolute; top: 6px; left: 8px; clip-path: inset(50%); background: var(--card); padding: 10px; z-index: 10; }
+  .skip:focus { clip-path: none; }
+  .masthead { background: var(--card); border-bottom: 1px solid var(--line); }
+  .masthead .wrap { display: grid; grid-template-columns: 1fr minmax(200px, 425px) 1fr; align-items: center; gap: 20px; padding-block: 14px; }
+  .wordmark { display: flex; gap: 9px; align-items: center; font-size: 1.3rem; font-weight: 780; letter-spacing: -.045em; text-decoration: none; justify-self: start; }
+  .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--plum); }
+  .mark::before { content: ''; width: 13px; height: 7px; border: solid var(--lime); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .search { width: 100%; min-width: 0; padding: 10px 12px; background: var(--paper); color: var(--ink); border: 1px solid #bdadb5; border-radius: 8px; }
+  .order-link { justify-self: end; text-decoration: none; font-size: .9rem; font-weight: 730; display: inline-flex; align-items: center; gap: 8px; }
+  .order-link span { min-width: 26px; padding: 3px 5px; background: var(--lime); color: var(--moss); border-radius: 30px; text-align: center; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 18px; align-items: center; margin: 20px 0 26px; padding: clamp(20px, 3.5vw, 38px); background: var(--plum); color: #fff7ef; border-radius: 25px 12px 25px 12px; overflow: hidden; }
+  .hero h1 { max-width: 13ch; font: 400 clamp(2.4rem, 5vw, 4.35rem)/.97 var(--display); letter-spacing: -.065em; }
+  .hero p { margin: 10px 0 14px; max-width: 43ch; color: #efdee6; line-height: 1.5; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .outline { color: #fff8f0; border-color: #9e838f; background: transparent; }
+  .hero .outline:hover { background: #5c3b52; }
+  .hero-art { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 7px; min-height: 160px; height: 100%; }
+  .hero-art span { border-radius: 6px; background-color: #6b424f; background-image: var(--photo); background-size: cover; background-position: center; }
+  .hero-art span:first-child { grid-row: 1 / span 2; border-radius: 44px 7px 7px 7px; }
+  .hero-art span:last-child { border-radius: 7px 7px 35px 7px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding: 8px 12px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .89rem; font-weight: 730; line-height: 1.2; }
+  .primary { background: var(--plum); color: #fff8f0; }
+  .primary:not(:disabled):hover { background: #54364b; }
+  .lime { background: var(--lime); color: #263717; }
+  .lime:hover { background: #edfabb; }
+  .outline { color: var(--plum); border-color: #c8b9c1; background: var(--card); }
+  .outline:hover { background: #f1e7ed; }
+  button:disabled { cursor: default; opacity: .53; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(275px, 310px); gap: 21px; align-items: start; }
+  .catalog, .order, .plan { min-width: 0; }
+  .catalog-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 12px; }
+  h2 { font: 400 clamp(1.9rem, 3.1vw, 2.8rem)/1.04 var(--display); letter-spacing: -.055em; color: var(--plum); }
+  .muted { color: var(--sub); }
+  .categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+  .pill { padding: 6px 11px; border-radius: 20px; border: 1px solid #d8cad1; background: var(--card); color: var(--plum); font: 660 .82rem/1.25 'Segoe UI', system-ui, sans-serif; }
+  .pill[aria-pressed=true] { color: #fff8f1; background: var(--plum); border-color: var(--plum); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
+  .dish { display: flex; flex-direction: column; overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .dish-photo { aspect-ratio: 1.55; background: #dfc6b5 var(--photo) center/cover no-repeat; }
+  .dish-body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 11px; }
+  .dish h3 { color: var(--plum); font-size: 1.03rem; letter-spacing: -.025em; line-height: 1.14; }
+  .dish p { margin: 5px 0 9px; font-size: .8rem; line-height: 1.36; color: var(--sub); }
+  .dish-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .recipe-link { border: 0; padding: 5px 0; color: #593c53; background: transparent; font-size: .78rem; font-weight: 650; text-decoration: underline; }
+  .add { min-height: 33px; padding: 6px 9px; font-size: .78rem; }
+  .selected-count { margin-top: 6px; color: var(--moss); font-weight: 700; font-size: .78rem; }
+  .order, .plan { background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+  .order { position: sticky; top: 12px; padding: 16px; scroll-margin-top: 12px; }
+  .order h2 { font-size: 1.95rem; }
+  .order-summary { color: var(--sub); margin: 5px 0 10px; font-size: .89rem; }
+  .basket-list { list-style: none; padding: 0; max-height: 290px; overflow: auto; }
+  .basket-list li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .85rem; }
+  .basket-list li > span { min-width: 0; font-weight: 650; }
+  .qty { display: flex; align-items: center; gap: 3px; }
+  .qty button { display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 1px solid #c9b9c4; border-radius: 5px; background: #f8f2f4; color: var(--plum); line-height: 1; }
+  input[type=number] { width: 100%; min-width: 0; padding: 5px 7px; border: 1px solid #c9b8c2; border-radius: 5px; background: white; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qty input { width: 48px; padding-inline: 4px; text-align: center; appearance: textfield; font-size: .84rem; }
+  .qty input::-webkit-inner-spin-button { appearance: none; }
+  .example-links { display: flex; flex-wrap: wrap; gap: 9px; margin: 9px 0; }
+  .text-button { border: 0; background: none; color: #603c54; text-decoration: underline; padding: 1px 0; font-size: .81rem; }
+  .calculate { width: 100%; margin-top: 7px; }
+  .stock summary { color: #593c53; font-weight: 670; font-size: .85rem; }
+  .stock { margin-top: 12px; }
+  .stock-save { margin: 7px 0; color: var(--sub); font-size: .81rem; line-height: 1.4; }
+  .stock-list { list-style: none; padding: 6px 0 0; max-height: 240px; overflow: auto; }
+  .stock-list li { display: grid; grid-template-columns: minmax(0, 1fr) 73px 28px; align-items: center; font-size: .8rem; gap: 4px; padding: 4px 0; }
+  .stock-list label { font-weight: 620; }
+  .draft-message { margin-top: 9px; font-size: .83rem; color: var(--sub); line-height: 1.4; }
+  .plan { margin-top: 23px; padding: clamp(15px, 3vw, 27px); scroll-margin-top: 12px; }
+  .plan-top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 7px; }
+  .plan .status { padding: 5px 10px; border-radius: 20px; background: #f4e3cb; color: #67411b; font-size: .83rem; font-weight: 690; }
+  .plan[data-state=ready] .status { background: var(--lime); color: var(--moss); }
+  .plan p { line-height: 1.4; }
+  .plan .summary { color: var(--sub); margin: 8px 0 12px; }
+  .ingredient-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .91rem; }
+  .ingredient-table th, .ingredient-table td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 4px; }
+  .ingredient-table th { font-weight: 660; color: var(--sub); font-size: .82rem; }
+  .ingredient-table th:first-child { width: 31%; }
+  .ingredient-table th:last-child { width: 25%; }
+  .ingredient-table .needs td:first-child { font-weight: 750; }
+  .buy-control { display: flex; align-items: center; gap: 4px; }
+  .buy-control input { max-width: 80px; }
+  .plan details { margin-top: 11px; }
+  .plan summary { color: #593c53; font-weight: 680; }
+  .plan details ul { margin-top: 7px; padding-left: 18px; color: var(--sub); line-height: 1.48; font-size: .87rem; }
+  .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .plan-error { margin-top: 7px; color: #892d36; }
+  .purchase { margin-top: 23px; padding: clamp(14px, 3vw, 29px); border: 1px solid #e0d2dc; border-radius: 16px; background: #eee6eb; scroll-margin-top: 12px; }
+  .purchase-header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 7px 12px; margin-bottom: 12px; }
+  .purchase-header p { margin-top: 5px; color: var(--sub); }
+  .purchase-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: 12px; align-items: start; }
+  .purchase-card { min-width: 0; border: 1px solid #e4d7df; border-radius: 9px; padding: clamp(12px, 2vw, 18px); background: var(--card); }
+  .purchase-card h3 { color: var(--plum); font-size: 1.04rem; }
+  .purchase-needs { list-style: none; padding: 0; display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0; }
+  .purchase-needs li { background: #f1e9ed; border-radius: 5px; padding: 3px 6px; font-size: .83rem; }
+  .purchase-card .inline { margin-bottom: 10px; }
+  .purchase-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .purchase-fields label { display: grid; gap: 3px; color: var(--plum); font-size: .83rem; font-weight: 680; }
+  .purchase-fields label:last-child { grid-column: 1 / -1; }
+  .purchase-fields input, .purchase-fields select { width: 100%; min-width: 0; height: 34px; padding: 4px 6px; color: var(--ink); background: white; border: 1px solid #c9b8c2; border-radius: 5px; font: inherit; }
+  .purchase-suppliers { margin: 11px 0 8px; padding: 7px 8px; min-width: 0; border: 1px solid var(--line); border-radius: 5px; }
+  .purchase-suppliers legend, .purchase-card summary { color: #593c53; font-size: .84rem; font-weight: 700; }
+  .purchase-suppliers label { display: flex; align-items: center; gap: 4px; font-size: .82rem; line-height: 1.4; }
+  .purchase-suppliers label + label { margin-top: 4px; }
+  .purchase-card details { margin: 8px 0; }
+  .purchase-card ul:not(.purchase-needs), .purchase-card ol { padding-left: 18px; margin: 6px 0; font-size: .85rem; color: var(--sub); }
+  .purchase-hints { margin: 5px 0; font-size: .84rem; color: var(--sub); }
+  .purchase-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+  .purchase-highlight { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 9px; margin: 8px 0 6px; padding: 7px 9px; border-radius: 6px; background: #edf2d9; color: #384928; }
+  .purchase-highlight strong { font-size: 1.14rem; }
+  .purchase-note, .purchase-block { margin: 6px 0; font-size: .85rem; line-height: 1.44; color: var(--sub); }
+  .purchase-block { color: #7b441e; background: #f7eacf; padding: 8px; border-radius: 5px; }
+  .purchase-table th:first-child { width: 40%; }
+  .purchase-table td small { display: block; color: var(--sub); }
+  .purchase-table th:last-child { width: 26%; }
+  .revision { margin-top: 26px; padding: clamp(15px, 3vw, 27px); background: #eee6eb; border: 1px solid #e0d2dc; border-radius: 16px 10px 16px 10px; scroll-margin-top: 14px; }
+  .revision-head { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 9px 15px; margin-bottom: 14px; }
+  .revision-head p { margin-top: 6px; color: var(--sub); line-height: 1.4; }
+  .revision-mode { display: inline-flex; padding: 4px 9px; font-size: .78rem; color: #54374b; background: var(--card); border: 1px solid #d4c2d0; border-radius: 20px; font-weight: 690; }
+  .revision-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 13px; padding: 0; list-style: none; }
+  .revision-steps li { border: 1px solid #d9cbd4; background: #f8f0f5; color: #69535f; border-radius: 7px; display: flex; gap: 7px; align-items: center; padding: 7px; font-size: .85rem; line-height: 1.25; }
+  .revision-steps span { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; border: 1px solid #d0bcca; font-weight: 730; }
+  .revision-steps [aria-current="step"] { color: #fff7f1; background: var(--plum); border-color: var(--plum); }
+  .revision-steps [data-complete="true"] span { color: var(--moss); background: var(--lime); border-color: transparent; }
+  .revision-steps [aria-current="step"] span { color: var(--plum); background: #fff8f0; border-color: transparent; }
+  .revision-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: start; gap: 13px; }
+  .revision-case { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 14px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid #dce4c8; border-radius: 9px; background: #eef2e2; color: #384928; }
+  .revision-case h3 { font-size: .98rem; }
+  .revision-case p { font-size: .85rem; }
+  .revision-case .text-button { min-height: 44px; display: inline-flex; align-items: center; font-size: .84rem; }
+  .revision-form, .revision-preview, .revision-empty { background: var(--card); border: 1px solid #e4d7df; border-radius: 9px; padding: clamp(12px, 2vw, 17px); min-width: 0; }
+  .revision-form label, .stock-answer label { display: block; font-size: .88rem; font-weight: 680; margin-bottom: 6px; }
+  .revision-form textarea { width: 100%; min-height: 122px; resize: vertical; border: 1px solid #bdacb7; border-radius: 6px; background: white; color: var(--ink); padding: 8px; line-height: 1.45; }
+  .revision-form .button { margin-top: 7px; }
+  .revision-message { margin-top: 8px; color: var(--sub); font-size: .85rem; line-height: 1.4; }
+  .revision-empty h3, .revision-preview h3 { font-size: 1.11rem; letter-spacing: -.028em; color: var(--plum); }
+  .revision-empty p { margin-top: 5px; color: var(--sub); line-height: 1.43; }
+  .revision-changes { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 6px; margin: 7px 0 11px; }
+  .revision-changes li { background: #f2e9ee; border-radius: 5px; padding: 5px 7px; font-weight: 650; font-size: .81rem; }
+  .stock-question { margin: 10px 0; padding: 10px; background: #f4efda; border-radius: 6px; }
+  .stock-answers { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 8px 0; }
+  .stock-answer { width: min(230px, 100%); }
+  .stock-answer > div { display: flex; align-items: center; gap: 4px; }
+  .stock-answer input { max-width: 100px; }
+  .stock-options, .impact-switch { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .stock-options .pill { min-height: 44px; padding: 6px 11px; font-size: .82rem; }
+  .stock-question .button { min-height: 44px; }
+  .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 6px; }
+  .impact > div { min-width: 0; border-radius: 6px; background: #f0e8ed; padding: 8px 10px; }
+  .impact > div:nth-child(2) { background: #edf2d9; }
+  .impact span { display: block; color: #5e4b55; font-size: .78rem; }
+  .impact strong { display: block; color: var(--plum); font-size: clamp(.96rem, 2.1vw, 1.37rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .impact-switch { margin-bottom: 5px; }
+  .revision-preview .order-summary { margin-top: 8px; }
+  .diff th:first-child { width: 29%; }
+  .diff th:last-child { width: 24%; }
+  .diff .row-detail { padding: 0; text-align: left; }
+  .diff .waiting { color: #734c1d; font-weight: 710; }
+  .diff .lower { color: #345124; font-weight: 720; }
+  .diff .higher { color: #8a3f28; font-weight: 720; }
+  .impact-evidence, .revision-receipt { padding: 9px 10px; margin-top: 9px; background: #f0f2df; border-radius: 6px; color: #354328; font-size: .86rem; line-height: 1.4; }
+  .revision-receipt { margin: 0; border: 1px solid #d6dfbd; padding: 14px; }
+  .revision-receipt h3 { font-size: 1.06rem; }
+  .revision-receipt p { margin: 5px 0 8px; }
+  .revision-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 11px; margin-top: 11px; }
+  .revision-actions .text-button { min-height: 36px; }
+  .empty-catalog { padding: 20px; border: 1px dashed #c9b9c3; border-radius: 8px; color: var(--sub); }
+  #tujuan { --goal-inset: clamp(15px, 2.2vw, 24px); margin-block: 17px 24px; padding: 0; border: 0; background: transparent; }
+  .goal-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px 22px; flex-wrap: wrap; margin-bottom: 14px; }
+  .goal-heading h1 { font: 400 clamp(2.2rem, 4vw, 3.35rem)/.99 var(--display); letter-spacing: -.062em; color: var(--plum); }
+  .goal-heading p { margin-top: 6px; color: var(--sub); font-size: .88rem; }
+  .goal-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 12px; padding: 0; overflow: hidden; list-style: none; background: #eef2e2; border: 1px solid #dce4c8; border-radius: 9px; }
+  .goal-steps li { padding: 9px 12px; color: #37482b; font-size: .82rem; line-height: 1.3; }
+  .goal-steps li + li { border-inline-start: 1px solid #dce4c8; }
+  .goal-steps li { position: relative; display: flex; align-items: center; gap: 8px; }
+  .goal-steps li[aria-current="step"] { background: #fffdf8; color: var(--plum); font-weight: 740; }
+  .goal-steps li[data-done]::before { content: ''; flex: none; width: 9px; height: 5px; border: solid #347449; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+  .goal-inbox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; align-items: center; gap: 8px 22px; margin-bottom: 13px; padding: 14px var(--goal-inset) 4px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+  .goal-inbox-label { width: fit-content; padding: 3px 9px; border-radius: 20px; background: var(--lime); color: #293719; font-size: .75rem; font-weight: 740; }
+  .goal-inbox h2 { margin-top: 6px; color: var(--plum); font: 720 1.06rem/1.25 'Segoe UI', Aptos, system-ui, sans-serif; letter-spacing: -.01em; }
+  .goal-inbox-meta { margin-top: 3px; color: var(--sub); font-size: .84rem; line-height: 1.4; }
+  .goal-inbox-message { padding-inline-start: 14px; border-inline-start: 3px solid #829255; color: var(--ink); font-size: .95rem; line-height: 1.45; }
+  .goal-inbox-message span { display: block; margin-top: 3px; color: var(--sub); font-size: .82rem; }
+  .goal-inbox > button, #goal-retry { min-height: 44px; }
+  .goal-inbox details { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .goal-inbox summary { min-height: 44px; padding-block: 12px; cursor: pointer; color: var(--plum); font-size: .86rem; font-weight: 720; }
+  .goal-inbox ol { margin: 0 0 12px; padding-inline-start: 22px; color: var(--sub); font-size: .86rem; line-height: 1.48; }
+  .goal-inbox li + li { margin-top: 6px; }
+  .goal-inbox[data-state]:not([data-state="new"]) { grid-template-columns: minmax(0, 1fr); padding-bottom: 12px; }
+  .goal-inbox[data-state]:not([data-state="new"]) > :not(.goal-inbox-order) { display: none; }
+  .goal-inbox[data-state]:not([data-state="new"]) .goal-inbox-order { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .goal-inbox[data-state]:not([data-state="new"]) :is(h2, .goal-inbox-meta) { margin-top: 0; }
+  .goal-inbox[data-state="done"] .goal-inbox-label { background: #dcebd8; color: #28543a; }
+  .goal-jump { display: none; color: var(--plum); font-size: .84rem; font-weight: 720; }
+  #tujuan .goal-grid { grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+  .purchase-card.goal-plan { padding: var(--goal-inset); border-top: 4px solid #829255; }
+  .goal-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+  .goal-plan-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+  .goal-plan-metrics > div + div { padding-inline-start: 10px; border-inline-start: 1px solid var(--line); }
+  .goal-plan dt, .goal-receipt-label { color: #5c5057; font-size: .76rem; line-height: 1.3; }
+  .goal-plan dd { margin: 4px 0 0; font-weight: 740; color: var(--plum); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .goal-plan-metrics dd { font-size: .87rem; }
+  .goal-receipt[data-draft] { padding: 15px; border-radius: 9px; background: #eef2e2; border: 1px solid #dce4c8; }
+  .goal-receipt-head, .goal-receipt-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 9px 12px; }
+  .goal-receipt:not([data-draft]) .goal-receipt-head { display: block; }
+  .goal-receipt[data-draft] #goal-result-title { margin-top: 4px; font-size: 1.16rem; line-height: 1.22; overflow-wrap: anywhere; }
+  .goal-receipt[data-draft] .goal-receipt-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .goal-total { margin: 0; }
+  .goal-total dd { white-space: nowrap; }
+  .goal-total, .goal-receipt-meta > div:last-child { text-align: end; }
+  .goal-total dd { margin-top: 2px; font-size: clamp(1.4rem, 5cqi, 2rem); line-height: 1.1; letter-spacing: -.045em; color: #334426; }
+  .goal-receipt-meta { margin: 13px 0 0; padding-top: 11px; border-top: 1px solid #d3ddbe; }
+  .goal-receipt-meta dd { font-size: .88rem; }
+  .goal-plan #goal-result-detail, .goal-plan #goal-stock-assumption { margin: 10px 0 0; }
+  .goal-plan #goal-stock-assumption { color: #734c1d; }
+  .goal-plan .goal-materials { margin: 13px 0 0; border-bottom: 1px solid var(--line); }
+  .goal-materials summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+  .goal-materials summary::-webkit-details-marker { display: none; }
+  .goal-materials summary::after { content: ''; width: 7px; height: 7px; margin-inline-end: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .goal-materials[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .goal-materials-body { padding: 0 0 12px; }
+  .goal-materials-body .purchase-note { margin: 0 0 11px; }
+  .goal-materials-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 18px; }
+  .goal-materials-lists:has([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .goal-materials-lists h4 { margin: 0; font-size: .84rem; color: var(--plum); }
+  .goal-materials-lists ul { margin: 4px 0 0; line-height: 1.5; }
+  .goal-plan .purchase-actions, .goal-replan .purchase-actions { gap: 8px 12px; margin-top: 14px; }
+  .goal-plan .purchase-actions .button, .goal-replan .purchase-actions .button { min-height: 44px; }
+  .goal-plan .purchase-actions:not(:has(> button:not([hidden]))) { display: none; }
+  .goal-plan, .goal-chat, #goal-thread, .goal-form { scroll-margin-block: 14px; }
+  [data-view="pc"] .goal-plan, [data-view="pc"] .goal-chat { scroll-margin-block-start: 0; }
+  .goal-plan .goal-approval-note, .goal-replan .goal-approval-note { margin: 10px 0 0; }
+  .goal-approval-warning { display: block; padding: 10px 12px; border-inline-start: 3px solid #a56b34; border-radius: 6px; background: #faf0de; color: #573b20; font-size: .84rem; line-height: 1.4; }
+  .goal-approval-warning strong { display: block; }
+  .goal-approval-warning span { display: block; margin-top: 3px; }
+  .goal-outcome > .goal-approval-warning { margin: 0 0 12px; }
+  .goal-proof { display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 13px; }
+  .goal-proof:has(.goal-replan[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .purchase-card.goal-orders { margin-top: 13px; padding: var(--goal-inset); border-top: 4px solid var(--lime); scroll-margin-block-start: 10px; }
+  .purchase-card .goal-orders-list { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .goal-order { display: grid; gap: 7px; padding: 12px; border: 1px solid #e0d6df; border-radius: 9px; color: var(--ink); background: #fff; }
+  .goal-order[data-status="replaced"] { background: #f6f2f4; }
+  .goal-order-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .goal-order-head strong { color: var(--plum); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .goal-order-state { padding: 2px 9px; border-radius: 20px; background: #dcebd8; color: #28543a; font-size: .78rem; font-weight: 720; }
+  [data-status="replaced"] .goal-order-state { background: #eadfe5; color: #593c53; }
+  .goal-order-note { color: #7b441e; }
+  .goal-order-message { max-height: 280px; margin: 6px 0 0; padding: 10px; overflow: auto; border-radius: 7px; background: #eef2e2; color: var(--ink); font: inherit; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .goal-order-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal-order-actions .button, .goal-order-jump { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
+  .goal-order-jump[hidden] { display: none; }
+  .purchase-card.goal-replan { padding: var(--goal-inset); border-top: 4px solid #829255; scroll-margin-block-start: 10px; }
+  [data-view="pc"] .goal-replan { scroll-margin-block-start: 0; }
+  .goal-replan > .purchase-note { margin: 6px 0 0; }
+  .goal-replan-legs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 7px; margin-top: 14px; }
+  .goal-replan-leg { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding: 12px; border: 1px solid #e7ded5; border-radius: 8px; background: #f7f3ed; }
+  .goal-replan-leg.is-current { border-color: #dce4c8; background: #eef2e2; }
+  .goal-replan-kicker, .goal-replan-impact dt { color: var(--sub); font-size: .76rem; line-height: 1.35; }
+  .goal-replan-leg h4 { margin: 0; color: var(--plum); font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .goal-replan-leg dl { margin: auto 0 0; padding-top: 5px; }
+  .goal-replan-leg dd, .goal-replan-impact dd { margin: 0; color: var(--plum); font-size: .94rem; line-height: 1.32; font-weight: 740; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .goal-replan-leg .goal-replan-time { margin-top: 4px; color: var(--sub); font-size: .76rem; font-weight: 550; }
+  .goal-replan-arrow { align-self: center; color: var(--moss); font-size: 1rem; font-weight: 740; }
+  .goal-replan-impact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 14px 0 0; }
+  .goal-replan-impact > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 10px; }
+  .goal-replan-impact dd { margin-top: 4px; }
+  .goal-replan-impact dd[data-change="up"] { color: #77451f; }
+  .goal-replan-impact dd[data-change="down"] { color: var(--moss); }
+  .goal-replan .goal-replan-limits { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .goal-replan .purchase-actions { align-items: center; }
+  .goal-replan-approved { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 24px; background: #edf4e8; color: #28543a; font-size: .86rem; font-weight: 720; }
+  .goal-replan-approved-icon { display: grid; flex: none; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: #347449; color: #fff; }
+  .goal-replan-approved-icon::before { content: ''; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .goal-replan-download-status:not(:empty) { margin-top: 9px; color: var(--moss); font-size: .83rem; line-height: 1.4; }
+  .goal-replan-restart { min-height: 44px; margin-top: 10px; }
+  .purchase-card.goal-chat { padding: 0; }
+  .goal-chat-top { padding: 14px var(--goal-inset); }
+  .goal-chat-top .purchase-note { margin: 4px 0 0; }
+  .goal-thread { position: relative; min-block-size: 114px; max-block-size: clamp(210px, 32vh, 300px); overflow-y: auto; overscroll-behavior: contain; margin: 0 var(--goal-inset); padding: 12px; border: 1px solid #e9e0d8; border-radius: 9px; background: #f7f4ed; scroll-padding: 12px; }
+  .goal-thread:focus-visible { outline-offset: 2px; }
+  .goal-bubble { width: fit-content; max-width: min(94%, 68ch); padding: 10px 12px; border: 1px solid #dce4c8; border-radius: 4px 13px 13px; background: #eef2e2; color: #313b29; font-size: .9rem; line-height: 1.52; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .goal-bubble + .goal-bubble { margin-block-start: 11px; }
+  .goal-bubble[data-role="user"] { margin-inline-start: auto; background: var(--plum); border-color: var(--plum); color: #fff8ef; border-radius: 13px 4px 13px 13px; }
+  .goal-bubble[data-failed]::after { content: 'Belum diproses'; display: block; margin-top: 3px; color: #eedde8; font-size: .75rem; }
+  .goal-form { padding: 14px var(--goal-inset); }
+  .goal-form label { display: block; font-weight: 720; margin-bottom: 6px; font-size: .84rem; }
+  #goal-retry { margin-top: 5px; }
+  .goal-form textarea { display: block; width: 100%; min-height: 58px; resize: vertical; border: 1px solid #ad94a6; border-radius: 9px; padding: 10px; background: var(--card); color: var(--ink); font: inherit; line-height: 1.45; }
+  .goal-form textarea[readonly] { opacity: .75; }
+  .goal-chat-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+  .goal-chat-tools #goal-reset { margin-inline-start: auto; }
+  .goal-chat-tools button, .goal-chat-suggestions button { min-height: 44px; }
+  .goal-chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 var(--goal-inset) 14px; padding-top: 11px; border-top: 1px solid var(--line); }
+  .goal-chat-suggestions button { border-radius: 16px; background: #f6f0f3; }
+  .goal-stock-choices { margin-top: 8px; }
+  .goal-stock-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+  .goal-stock-buttons .button { min-height: 44px; border-radius: 9px; background: var(--card); }
+  #goal-stock-help { margin: 6px 0 0; color: var(--sub); font-size: .79rem; line-height: 1.35; }
+  .goal-chat-result { display: none; }
+  .goal-chat-result a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .purchase-card.goal-activity { padding: var(--goal-inset); }
+  .goal-activity > .purchase-note { margin: 11px 0 0; }
+  .purchase-card .goal-log { max-block-size: 270px; overflow-y: auto; overscroll-behavior: contain; margin: 12px 0 0; padding: 0 4px 0 0; list-style: none; }
+  .goal-log li { display: grid; grid-template-columns: 10px minmax(120px, .31fr) minmax(0, 1fr); gap: 4px 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--sub); font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .goal-log li[data-level]::before { content: ''; align-self: start; width: 7px; height: 7px; margin-top: .38rem; border-radius: 50%; background: #829255; }
+  .goal-log li strong { color: var(--plum); }
+  .goal-log li[data-level="warning"] strong { color: #77451f; }
+  .goal-log li[data-level="warning"]::before { background: #a86139; }
+  .goal-log li[data-turn] { display: block; padding: 7px 10px; border: 0; border-radius: 5px; background: #f4f0ea; color: var(--sub); font-size: .77rem; font-weight: 720; }
+  .goal-log li + li[data-turn] { margin-top: 10px; }
+  .goal-log li:last-child { border-bottom: 0; }
+  .goal-chat-tools button[hidden], .goal-outcome .purchase-actions button[hidden], .goal-chat-suggestions[hidden] { display: none; }
+  footer { margin-top: 29px; padding: 17px 0 22px; border-top: 1px solid var(--line); color: var(--sub); font-size: .84rem; display: flex; justify-content: space-between; gap: 10px; }
+  dialog { max-width: min(425px, calc(100% - 28px)); width: 100%; padding: 0; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: #261b24ae; }
+  .modal-body { padding: 17px; }
+  .modal-body ul { margin: 10px 0; list-style: none; padding: 0; }
+  .modal-body li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 7px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden; white-space: nowrap; }
+  .view-bar { position: sticky; z-index: 5; top: 0; background: var(--plum); color: #fff7ef; }
+  .view-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 7px; min-height: 56px; }
+  .view-bar .wordmark { font-size: 1.05rem; letter-spacing: -.025em; }
+  .view-bar .mark { width: 26px; height: 26px; background: var(--lime); }
+  .view-bar .mark::before { width: 11px; height: 6px; border-color: var(--plum); }
+  .workspace-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; }
+  .workspace-nav a { padding: 8px 5px; color: #eedde6; font-size: .86rem; text-decoration: none; border-bottom: 2px solid transparent; }
+  .workspace-nav a:hover { color: #ffffff; }
+  .workspace-nav a[aria-current="page"] { color: #fff8ef; border-color: var(--lime); font-weight: 750; }
+  [data-view="android"] .workspace-nav { display: none; }
+  [data-workspace="stock"] .layout { display: block; max-width: 900px; margin: 20px auto; }
+  [data-workspace="stock"] #stock > summary { display: none; }
+  [data-workspace="stock"] .stock-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 34px; max-height: none; overflow: visible; }
+  [data-workspace="stock"] .stock-list li { grid-template-columns: minmax(0, 1fr) 92px 54px; gap: 8px; font-size: .95rem; border-bottom: 1px solid #ece3e2; }
+  [data-workspace="stock"] .stock-list input { width: 100%; min-height: 44px; font-size: 1rem; }
+  [data-workspace="stock"] #pesanan { position: static; }
+  [data-workspace="stock"] #stock { margin-top: 8px; }
+  .manual-links { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 16px; }
+  .view-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid #886b7e; border-radius: 20px; }
+  .view-switch button { min-width: 57px; min-height: 35px; padding: 4px 11px; border: 0; border-radius: 15px; background: transparent; color: inherit; font-size: .84rem; font-weight: 720; }
+  .view-switch button[aria-pressed="true"] { background: var(--lime); color: #293719; }
+  .view-switch.language-switch button { min-width: 40px; padding-inline: 8px; }
+  .view-controls { display: flex; align-items: center; gap: 8px; }
+  .account-open { background: transparent; color: inherit; border-color: #886b7e; }
+  .account-open:hover { background: #54364b; }
+  .account-panel { padding: 19px; width: min(445px, calc(100% - 26px)); }
+  .account-panel h2 { margin-bottom: 8px; }
+  .account-panel p { color: var(--sub); line-height: 1.45; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .account-panel .modal-actions { margin-top: 12px; }
+  .view-bar :focus-visible { outline-color: var(--lime); }
+  .device-viewport { position: relative; container: stoksiap / inline-size; }
+  .device-top, .phone-nav { display: none; }
+  .phone-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; z-index: 4; padding: 6px 8px; background: var(--plum); color: #f9eff3; border-top: 1px solid #755967; }
+  .phone-nav a { display: grid; min-height: 44px; align-content: center; text-align: center; text-decoration: none; font-weight: 690; font-size: .82rem; border-radius: 8px; }
+  .phone-nav a[aria-current="location"] { color: #283719; background: var(--lime); }
+  .phone-nav a:focus-visible { outline-color: var(--lime); outline-offset: -1px; }
+  .phone-nav a[aria-current="location"]:focus-visible { outline-color: var(--plum); }
+  [data-view="android"] .view-stage { min-height: calc(100dvh - 56px); padding: 18px 12px 22px; background: #eae0e6; }
+  [data-view="android"] .device-shell { display: grid; grid-template-rows: 22px minmax(0, 1fr) auto; width: min(440px, 100%); height: min(860px, calc(100dvh - 96px)); min-height: 310px; margin-inline: auto; overflow: hidden; border: 7px solid #291e22; border-radius: 32px; background: var(--plum); box-shadow: 0 12px 32px #351f2f24; }
+  [data-view="android"] .device-top { display: grid; place-items: center; background: #291e22; }
+  .device-top::before { content: ''; width: 56px; height: 5px; border-radius: 5px; background: #6c5963; }
+  [data-view="android"] .device-viewport { overflow-y: auto; overscroll-behavior-y: contain; scroll-behavior: smooth; scrollbar-width: thin; background: var(--paper); }
+  [data-view="android"] .phone-nav { display: grid; }
+  [data-view="android"] #recipe { width: min(386px, calc(100% - 34px)); }
+  @container stoksiap (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container stoksiap (max-width: 740px) {
+    .wrap { width: calc(100% - 28px); } .layout { grid-template-columns: 1fr; }
+    .order { position: static; }
+    .masthead .wrap { grid-template-columns: 1fr auto; gap: 9px; padding-block: 10px; }
+    .search { grid-row: 2; grid-column: 1 / -1; } .hero { margin: 12px 0 15px; }
+    .hero-art { min-height: 110px; }
+    .revision-grid { grid-template-columns: 1fr; }
+    .purchase-grid { grid-template-columns: 1fr; }
+    #tujuan .goal-grid { grid-template-columns: minmax(0, 1fr); }
+    .goal-proof { grid-template-columns: minmax(0, 1fr); }
+    .goal-proof .goal-replan { grid-row: 1; }
+    .goal-plan .purchase-actions .button, .goal-replan .purchase-actions .button, .goal-replan-restart { width: 100%; }
+    .goal-heading h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    .goal-steps li { padding: 8px; gap: 6px; font-size: .76rem; }
+    .goal-inbox { grid-template-columns: minmax(0, 1fr); gap: 11px; padding-top: 12px; }
+    .goal-inbox > button { width: 100%; }
+    .goal-thread { max-block-size: clamp(195px, 33vh, 260px); padding: 10px; }
+    .goal-stock-buttons .button { flex: 1 1 auto; }
+    .goal-chat-result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; margin: 9px var(--goal-inset) 0; padding: 9px 11px; border: 1px solid #dce4c8; border-radius: 9px; background: #eef2e2; color: #37482b; }
+    .goal-chat-result[data-state="review"] { background: #faf0de; color: #573b20; border-color: #e8d4b6; }
+    .goal-chat-result strong { display: block; font-size: .83rem; }
+    .goal-chat-result p { margin-top: 3px; font-size: .78rem; line-height: 1.4; }
+    .goal-chat-result a { display: grid; align-content: center; min-height: 44px; color: inherit; font-size: .8rem; font-weight: 720; }
+    .goal-form { padding-block: 11px 14px; }
+    .goal-form textarea { font-size: 1rem; }
+    [data-view="android"] .device-viewport { scroll-padding-block: 12px; }
+    .purchase-card .goal-log { max-block-size: min(358px, 49vh); }
+    .goal-log li { grid-template-columns: 10px minmax(0, 1fr); gap: 3px 8px; padding-block: 10px; }
+    .goal-log li span { grid-column: 2; }
+    .goal-jump { display: inline-flex; align-items: center; min-height: 44px; }
+    .goal-bubble { max-width: 96%; }
+    .purchase { margin-top: 20px; padding: 12px; border-radius: 16px; }
+    .purchase-header { margin: 4px 3px 14px; gap: 8px; }
+    .purchase-header > div { width: 100%; }
+    .purchase-header p { max-width: 35ch; line-height: 1.42; }
+    .purchase-card { padding: 14px; border-radius: 12px; }
+    .purchase-fields input, .purchase-fields select { height: 44px; font-size: 1rem; }
+    .purchase-suppliers label { gap: 8px; min-height: 38px; padding: 3px 5px; }
+    .purchase-suppliers input { width: 18px; height: 18px; accent-color: var(--plum); }
+    .purchase-actions .button { min-height: 44px; min-width: 0; }
+    #purchase-run { width: 100%; min-height: 48px; }
+    .purchase-result-card { scroll-margin-top: 12px; }
+    .purchase-result-card .purchase-highlight { display: grid; justify-items: start; gap: 3px; padding: 12px; border-radius: 8px; }
+    .purchase-highlight strong { font-size: 1.65rem; line-height: 1.08; letter-spacing: -.035em; }
+    .purchase-result-card .purchase-table { font-size: .84rem; }
+    .revision-actions .button, .calculate { min-height: 44px; }
+    .search, .revision-form textarea { font-size: 1rem; }
+  }
+  @container stoksiap (max-width: 400px) {
+    .goal-materials-lists { grid-template-columns: minmax(0, 1fr); }
+    .goal-receipt[data-draft] { padding: 12px; }
+    .goal-replan-leg { padding: 10px; }
+  }
+  @container stoksiap (max-width: 440px) {
+    .wrap { width: calc(100% - 20px); } .hero { padding: 16px; gap: 10px; }
+    .hero h1 { font-size: 2.15rem; } .hero p { font-size: .86rem; }
+    .hero-art { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .hero-art span:not(:first-child) { display: none; } .grid { gap: 7px; }
+    .dish-body { padding: 8px; } .dish-bottom { gap: 3px; }
+    .dish .add { min-height: 42px; }
+    .ingredient-table { font-size: .78rem; } .ingredient-table th { font-size: .73rem; }
+    .revision-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 740px) {
+    .workspace-nav { display: none; }
+    /* Di ponsel, tata letaknya sudah pasti ponsel. Sakelarnya hanya berguna di layar lebar. */
+    .view-switch:not(.language-switch) { display: none; }
+    html[data-view="pc"] { scroll-padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+    .view-bar .wrap { width: calc(100% - 22px); }
+    [data-view="pc"] body { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); }
+    [data-view="pc"] .phone-nav { display: grid; position: fixed; inset: auto 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+    /* Layar ini sudah ponsel, jadi bingkai ponsel tidak diperlukan. */
+    [data-view="android"] body { display: flex; flex-direction: column; height: 100dvh; }
+    [data-view="android"] .view-stage { flex: 1; min-height: 0; padding: 0; background: var(--paper); }
+    [data-view="android"] .device-shell { grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+    [data-view="android"] .device-top { display: none; }
+    [data-view="android"] .phone-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+    /* Bersama tombol akun, sakelar cukup menampilkan bahasa yang bisa dipilih. */
+    .view-controls:has(.account-open:not([hidden])) .language-switch button[aria-pressed="true"] { display: none; }
+  }
+  /* Dua sakelar dan menu tetap satu baris di tablet. */
+  @media (min-width: 741px) and (max-width: 980px) {
+    .workspace-nav { gap: 3px; }
+    .workspace-nav a { padding-inline: 3px; font-size: .82rem; }
+    .view-switch button { min-width: 43px; padding-inline: 7px; }
+  }
+  @media (max-width: 411px) {
+    .view-bar .wordmark { font-size: .89rem; }
+    .view-bar .wrap, .view-controls { gap: 5px; }
+    .view-switch button { min-width: 43px; padding-inline: 7px; }
+    .view-switch.language-switch button { min-width: 36px; padding-inline: 5px; }
+    .account-open { padding-inline: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html, [data-view="android"] .device-viewport { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="view-bar">
+  <div class="wrap">
+    <a href="StokSiap-Beranda.html" class="wordmark"><span class="mark" aria-hidden="true"></span>StokSiap Expert</a>
+    <nav class="workspace-nav" aria-label="Ruang kerja StokSiap">
+      <a href="#tujuan">Agen Belanja</a><a href="#katalog">Katalog</a><a href="#stock">Stok</a><a href="#aktivitas-agen">Aktivitas</a><a href="#alur-manual">Alur manual</a>
+    </nav>
+    <div class="view-controls">
+      <div class="view-switch" role="group" aria-label="Tampilan">
+        <button type="button" data-view-mode="android" aria-pressed="false">Android</button>
+        <button type="button" data-view-mode="pc" aria-pressed="true">PC</button>
+      </div>
+      <div class="view-switch language-switch" role="group" aria-label="Pilih bahasa">
+        <button id="language-id" type="button" data-language="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button>
+        <button id="language-en" type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button id="stock-account-open" type="button" class="button account-open" hidden>Akun</button>
+    </div>
+  </div>
+</header>
+<div class="view-stage">
+  <div class="device-shell">
+    <div class="device-top" aria-hidden="true"></div>
+    <div class="device-viewport" id="device-viewport">
+<a class="skip" href="#tujuan">Ke Agen Belanja</a>
+<header class="masthead" data-workspace-pane="catalog">
+  <div class="wrap">
+    <a class="wordmark" href="StokSiap-Beranda.html" aria-label="StokSiap, kembali ke halaman depan"><span class="mark" aria-hidden="true"></span>StokSiap</a>
+    <input id="search" class="search" type="search" aria-label="Cari menu atau bahan" placeholder="Cari menu atau bahan…">
+    <a class="order-link" href="#pesanan">Pesanan <span id="header-count">0</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title" data-workspace-pane="catalog">
+    <div>
+      <h1 id="page-title">Katalog Dapur</h1>
+      <p>Pilih menu dan jumlah porsi untuk besok. StokSiap akan menjumlahkan bahan dari seluruh pesanan dan mengecek stok dapur.</p>
+      <div class="hero-actions"><a class="button lime" href="#tujuan">Buka agen belanja</a><a class="button outline" href="#revisi">Periksa revisi</a><button id="load-eighty" class="button outline" type="button">Buka pesanan 80 porsi</button></div>
+    </div>
+    <figure class="hero-art" aria-hidden="true"><span style="--photo:var(--photo-1)"></span><span style="--photo:var(--photo-6)"></span><span style="--photo:var(--photo-8)"></span></figure>
+  </section>
+  <section id="tujuan" class="purchase" aria-labelledby="goal-title" tabindex="-1" data-workspace-pane="agent">
+    <div class="goal-heading"><div><h1 id="goal-title">Pesanan berubah? Belanja ikut menyesuaikan.</h1><p>Ubah porsi lewat chat. StokSiap cek stok, hitung kekurangan, dan susun draf belanja.</p></div></div>
+    <ol class="goal-steps" id="goal-steps" aria-label="Progres belanja"><li aria-current="step">1. Revisi pesanan</li><li>2. Cek stok dan biaya</li><li>3. Setujui belanja</li></ol>
+    <section id="goal-inbox" class="goal-inbox" data-state="new" aria-labelledby="goal-inbox-title">
+      <div class="goal-inbox-order">
+        <p id="goal-inbox-label" class="goal-inbox-label">Pesan masuk</p>
+        <h2 id="goal-inbox-title">KT-080 · Katering rapat kantor</h2>
+        <p class="goal-inbox-meta">Besok · 11.30 WIB · 80 porsi</p>
+      </div>
+      <p class="goal-inbox-message">“Tambahkan 20 risoles dan kurangi 10 nasi rendang.” <span>Anggaran Rp50.000, bahan tiba sebelum 07.00 WIB</span></p>
+      <button id="goal-inbox-start" class="button primary" type="button">Proses revisi</button>
+      <details id="goal-guide">
+        <summary>Cara pakai</summary>
+        <ol>
+          <li>Klik <strong>Proses revisi</strong>, atau tulis perubahan pesananmu di chat.</li>
+          <li>Jawab kalau agen bertanya soal stok, lalu periksa jumlah beli, biaya, dan jam tibanya.</li>
+          <li>Kalau pemasoknya kehabisan stok, klik <strong>Pemasok habis</strong>. Agen mencari penggantinya.</li>
+          <li>Setujui draf. StokSiap membuat pesanan pembelian dan pesan yang tinggal kamu kirim ke pemasok.</li>
+        </ol>
+      </details>
+    </section>
+    <div class="purchase-grid goal-grid">
+      <section id="goal-chat" class="purchase-card goal-chat" aria-labelledby="goal-chat-title">
+        <header class="goal-chat-top">
+          <div class="goal-card-head"><h3 id="goal-chat-title">Chat dengan StokSiap</h3><a class="goal-jump" href="#aktivitas-agen">Lihat aktivitas</a></div>
+          <p id="goal-base" class="purchase-note">Pesanan dan stok dapur saat ini</p>
+        </header>
+        <div id="goal-thread" class="goal-thread" tabindex="0" role="region" aria-label="Chat dan jawaban cepat">
+          <div id="goal-dialogue" role="log" aria-label="Percakapan"><p class="goal-bubble" data-role="assistant">Ada perubahan pesanan? Ceritakan di sini, atau proses pesan yang masuk di atas.</p></div>
+          <div id="goal-stock-choices" class="goal-stock-choices" role="group" aria-label="Jawaban cepat untuk stok" hidden>
+            <div class="goal-stock-buttons">
+              <button id="goal-stock-empty" class="button outline" type="button">Stok habis</button>
+              <button id="goal-stock-zero" class="button outline" type="button" hidden>Habis (0 kg)</button>
+              <button id="goal-stock-quarter" class="button outline" type="button" hidden>0,25 kg</button>
+              <button id="goal-stock-unknown" class="button outline" type="button" aria-describedby="goal-stock-help">Belum dicek</button>
+            </div>
+            <p id="goal-stock-help">Pakai asumsi stok kosong. Kirim jumlah sebenarnya untuk hitung ulang.</p>
+          </div>
+        </div>
+        <div id="goal-chat-result" class="goal-chat-result" hidden>
+          <div><strong id="goal-chat-result-status"></strong><p id="goal-chat-result-detail"></p></div>
+          <a id="goal-chat-result-link" href="#goal-plan">Lihat rincian</a>
+        </div>
+        <form id="goal-form" class="goal-form">
+          <label for="goal-message" id="goal-input-label">Pesanmu</label>
+          <textarea id="goal-message" rows="2" maxlength="1000" required placeholder="Misalnya, tambah 20 risoles."></textarea>
+          <div class="goal-chat-tools"><button id="goal-run" class="button primary" type="submit">Kirim</button><button id="goal-example" class="button outline" type="button" aria-label="Isi pesan KT-080">Isi pesan KT-080</button><button id="goal-reset" class="text-button" type="button" hidden>Chat baru</button></div>
+          <p id="goal-status" class="purchase-hints" role="status" hidden></p>
+          <button id="goal-retry" class="button outline" type="submit" formnovalidate hidden>Kirim ulang</button>
+        </form>
+        <div id="goal-chat-suggestions" class="goal-chat-suggestions" hidden>
+          <button id="goal-ask-quantity" class="button outline" type="button" aria-label="Kenapa jumlah belinya berbeda?">Jumlah belinya?</button>
+          <button id="goal-ask-supplier" class="button outline" type="button">Pemasok lain?</button>
+        </div>
+      </section>
+      <section id="goal-plan" class="purchase-card goal-plan" aria-labelledby="goal-plan-title" tabindex="-1">
+        <header class="goal-card-head">
+          <h3 id="goal-plan-title">Rencana aktif</h3>
+          <strong id="goal-plan-status" class="goal-receipt-label" role="status" hidden></strong>
+          <a id="goal-back-to-chat" class="goal-jump" href="#goal-chat">Kembali ke chat</a>
+        </header>
+        <dl class="goal-plan-metrics">
+          <div><dt>Pesanan</dt><dd id="goal-metric-portions">—</dd></div>
+          <div><dt>Anggaran</dt><dd id="goal-metric-budget">—</dd></div>
+          <div><dt>Batas tiba</dt><dd id="goal-metric-deadline">—</dd></div>
+        </dl>
+        <p id="goal-idle" class="purchase-note">Kirim pesan atau proses revisi yang masuk untuk menyusun belanja.</p>
+        <div id="goal-outcome" class="goal-outcome" hidden>
+          <p id="goal-plan-review" class="goal-approval-note goal-approval-warning" hidden><strong>Perlu disetujui ulang</strong><span>Rencana berubah. Setujui draf baru untuk mengunduh CSV.</span></p>
+          <div id="goal-receipt" class="goal-receipt">
+            <div class="goal-receipt-head">
+              <div><p id="goal-vendor-label" class="goal-receipt-label" hidden>Pemasok</p><h3 id="goal-result-title"></h3></div>
+              <dl id="goal-total-block" class="goal-total" hidden><dt>Total belanja</dt><dd id="goal-total"></dd></dl>
+            </div>
+            <dl id="goal-receipt-meta" class="goal-receipt-meta" hidden>
+              <div><dt>Jadwal tiba</dt><dd id="goal-arrival"></dd></div>
+              <div><dt>Sisa anggaran</dt><dd id="goal-budget-left"></dd></div>
+            </dl>
+          </div>
+          <p id="goal-result-detail" class="purchase-note"></p>
+          <p id="goal-stock-assumption" class="purchase-note" hidden></p>
+          <details id="goal-materials" class="goal-materials" hidden>
+            <summary id="goal-materials-label">Rincian bahan</summary>
+            <div class="goal-materials-body">
+              <p id="goal-stock-confirmed" class="purchase-note" hidden></p>
+              <div class="goal-materials-lists">
+                <div id="goal-need" hidden><h4>Kekurangan bahan</h4><ul id="goal-need-items"></ul></div>
+                <div id="goal-buy" hidden><h4>Jumlah beli per pemasok</h4><ul id="goal-result-items"></ul></div>
+              </div>
+            </div>
+          </details>
+          <div class="purchase-actions"><button id="goal-approve" class="button primary" type="button" hidden>Setujui draf</button><a id="goal-order-open" class="button primary goal-order-jump" href="#goal-orders" hidden>Kirim ke pemasok</a><button id="goal-download" class="button outline" type="button" hidden>Unduh CSV</button><button id="goal-disrupt" class="button outline" type="submit" form="goal-form" formnovalidate hidden>Pemasok habis</button><button id="goal-replan-jump" class="button outline" type="button" aria-controls="goal-replan" hidden>Lihat perubahan</button></div>
+          <p id="goal-plan-approval-note" class="goal-approval-note purchase-note" hidden>Setelah disetujui, StokSiap membuat pesanan pembelian dan menyiapkan pesannya. Kamu yang mengirim ke pemasok.</p>
+        </div>
+      </section>
+    </div>
+    <section id="goal-orders" class="purchase-card goal-orders" aria-labelledby="goal-orders-title" tabindex="-1" hidden>
+      <header class="goal-card-head"><h3 id="goal-orders-title">Pesanan pembelian</h3></header>
+      <p id="goal-orders-status" class="purchase-note" role="status" hidden></p>
+      <button id="goal-orders-retry" class="button outline" type="button" hidden>Buat pesanan lagi</button>
+      <ul id="goal-orders-list" class="goal-orders-list"></ul>
+    </section>
+    <div class="goal-proof">
+    <section id="aktivitas-agen" class="purchase-card goal-activity" aria-labelledby="goal-activity-title" tabindex="-1">
+      <header class="goal-card-head"><h3 id="goal-activity-title">Aktivitas agen</h3><span id="goal-activity-state" class="revision-mode" role="status">Siap</span></header>
+      <p id="goal-provider" class="purchase-note" hidden></p>
+      <p id="goal-activity-idle" class="purchase-note">Langkah agen muncul setelah pesan dikirim.</p>
+      <ol id="goal-activity" class="goal-log" aria-label="Langkah agen" tabindex="0" hidden></ol>
+    </section>
+    <section id="goal-replan" class="purchase-card goal-replan" aria-labelledby="goal-replan-title" tabindex="-1" hidden>
+      <h3 id="goal-replan-title">Perubahan rencana</h3>
+      <p id="goal-replan-review" class="goal-approval-note goal-approval-warning" hidden><strong>Perlu disetujui ulang</strong><span>Persetujuan sebelumnya berlaku untuk rencana lama.</span></p>
+      <p id="goal-replan-note" class="purchase-note"></p>
+      <div class="goal-replan-legs">
+        <div class="goal-replan-leg">
+          <p class="goal-replan-kicker">Rencana awal</p>
+          <h4 id="goal-replan-old-supplier"></h4>
+          <dl>
+            <dt class="sr-only">Total belanja</dt><dd id="goal-replan-old-total"></dd>
+            <dt class="sr-only">Jadwal tiba</dt><dd class="goal-replan-time"><span aria-hidden="true">Tiba </span><span id="goal-replan-old-time"></span></dd>
+          </dl>
+        </div>
+        <span class="goal-replan-arrow" aria-hidden="true">→</span>
+        <div class="goal-replan-leg is-current">
+          <p class="goal-replan-kicker">Rencana baru</p>
+          <h4 id="goal-replan-new-supplier"></h4>
+          <dl>
+            <dt class="sr-only">Total belanja</dt><dd id="goal-replan-new-total"></dd>
+            <dt class="sr-only">Jadwal tiba</dt><dd class="goal-replan-time"><span aria-hidden="true">Tiba </span><span id="goal-replan-new-time"></span></dd>
+          </dl>
+        </div>
+      </div>
+      <dl class="goal-replan-impact">
+        <div><dt>Selisih biaya</dt><dd id="goal-replan-price-delta"></dd></div>
+        <div><dt>Perubahan jadwal</dt><dd id="goal-replan-time-delta"></dd></div>
+      </dl>
+      <p id="goal-replan-limits" class="purchase-note goal-replan-limits"></p>
+      <div class="purchase-actions">
+        <button id="goal-replan-approve" class="button primary" type="button" hidden>Setujui rencana baru</button>
+        <span id="goal-replan-approved" class="goal-replan-approved" hidden><span class="goal-replan-approved-icon" aria-hidden="true"></span>Draf disetujui</span>
+        <a id="goal-replan-order-open" class="button primary goal-order-jump" href="#goal-orders" hidden>Kirim ke pemasok</a>
+        <button id="goal-replan-download" class="button outline" type="button" hidden>Unduh CSV</button>
+      </div>
+      <p id="goal-replan-approval-note" class="goal-approval-note purchase-note" hidden>Setelah disetujui, StokSiap membuat pesanan pembelian dan menyiapkan pesannya. Kamu yang mengirim ke pemasok.</p>
+      <p id="goal-replan-download-status" class="goal-replan-download-status" role="status"></p>
+      <button id="goal-replan-restart" class="button outline goal-replan-restart" type="button" hidden>Proses ulang KT-080</button>
+    </section>
+    </div>
+  </section>
+  <div class="layout" data-workspace-pane="catalog stock">
+    <section id="katalog" class="catalog" aria-labelledby="catalog-title" data-workspace-pane="catalog">
+      <div class="catalog-head"><h2 id="catalog-title">Pilih menu</h2><p id="menu-count" class="muted" aria-live="polite"></p></div>
+      <div id="categories" class="categories" role="group" aria-label="Kategori menu"></div>
+      <ul id="menu-grid" class="grid"></ul>
+      <p id="no-menus" class="empty-catalog" hidden>Menu tidak ditemukan. Pakai kata kunci atau kategori yang berbeda.</p>
+    </section>
+    <aside id="pesanan" class="order" aria-labelledby="order-title" tabindex="-1">
+      <h2 id="order-title"><span data-workspace-pane="catalog">Pesanan dapur</span><span data-workspace-pane="stock" hidden>Stok dapur</span></h2>
+      <div data-workspace-pane="catalog">
+      <p id="order-summary" class="order-summary" aria-live="polite">Tambahkan menu untuk mulai.</p>
+      <ul id="basket" class="basket-list"></ul>
+      <div class="example-links">
+        <button id="load-fifty" class="text-button" type="button">Buka pesanan 50 porsi</button>
+        <button id="clear-basket" class="text-button" type="button" hidden>Kosongkan pesanan</button>
+      </div>
+      <button id="calculate" class="button primary calculate" type="button" disabled>Susun daftar belanja</button>
+      </div>
+      <details id="stock" class="stock">
+        <summary>Lihat dan ubah stok dapur</summary>
+        <p id="stock-save-status" class="stock-save" role="status">Perubahan stok langsung disimpan di browser ini.</p>
+        <ul id="stock-list" class="stock-list"></ul>
+      </details>
+      <p id="draft-message" class="draft-message" role="status" hidden></p>
+    </aside>
+  </div>
+  <div id="alur-manual" data-workspace-pane="manual">
+  <nav class="manual-links" aria-label="Bagian alur manual"><a class="button outline" href="#revisi">Revisi</a><a class="button outline" href="#pemasok">Pemasok</a></nav>
+  <section id="revisi" class="revision" aria-labelledby="revision-title">
+    <div class="revision-head">
+      <div><h2 id="revision-title">Revisi pesanan katering</h2><p>Periksa pesan pelanggan, konfirmasi stok, lalu tinjau daftar belanja sebelum menerapkan revisi.</p></div>
+      <span id="revision-mode" class="revision-mode">Mode lokal</span>
+    </div>
+    <section id="revision-case" class="revision-case" aria-label="Pesanan KT-080" hidden>
+      <div><h3>KT-080 · Katering rapat kantor</h3><p>Besok · 11.30 WIB · <strong id="revision-case-portions">80 porsi aktif</strong></p></div>
+      <a class="text-button" href="StokSiap-Katalog.html#revisi">Tutup pesanan</a>
+    </section>
+    <ol id="revision-steps" class="revision-steps" aria-label="Progres revisi"></ol>
+    <div class="revision-grid">
+      <form id="revision-form" class="revision-form">
+        <label for="revision-text">Pesan pelanggan</label>
+        <textarea id="revision-text" maxlength="1000" required placeholder="Misalnya: Tambah 20 Risoles Sayur. Stok wortel belum dicek."></textarea>
+        <div class="revision-actions">
+          <button id="inspect-revision" class="button primary" type="submit">Periksa revisi</button>
+          <button id="load-revision-example" class="text-button" type="button">Buka revisi pesanan 80 porsi</button>
+        </div>
+        <p id="revision-message" class="revision-message" role="status" hidden></p>
+      </form>
+      <div id="revision-empty" class="revision-empty">
+        <h3>Pesanan menunggu revisi</h3>
+        <p>Pilih <strong>Periksa revisi</strong> untuk melihat perubahan porsi. Kalau stok bahan belum diketahui, isi jumlahnya saat diminta.</p>
+      </div>
+      <section id="revision-receipt" class="revision-receipt" aria-labelledby="receipt-title" hidden>
+        <h3 id="receipt-title">Revisi disetujui</h3>
+        <p id="receipt-summary"></p>
+        <a href="#hasil" class="button outline">Lihat daftar yang disetujui</a>
+      </section>
+      <section id="revision-preview" class="revision-preview" aria-labelledby="draft-title" tabindex="-1" hidden>
+        <h3 id="draft-title">Draf perubahan pesanan</h3>
+        <ul id="revision-changes" class="revision-changes"></ul>
+        <form id="revision-stock-form" class="stock-question" hidden>
+          <strong>Cek stok dapur</strong>
+          <div id="stock-answers" class="stock-answers"></div>
+          <button class="button outline" type="submit">Konfirmasi stok</button>
+        </form>
+        <div class="impact" aria-label="Dampak revisi">
+          <div><span>Porsi awal → revisi</span><strong id="impact-portions"></strong></div>
+          <div><span>Bahan dibeli awal → revisi</span><strong id="impact-count"></strong></div>
+        </div>
+        <p id="revision-diff-note" class="order-summary" aria-live="polite"></p>
+        <div id="impact-switch" class="impact-switch" role="group" aria-label="Bandingkan kebutuhan atau jumlah beli">
+          <button class="pill" type="button" data-impact="buy" aria-pressed="true">Jumlah beli</button>
+          <button class="pill" type="button" data-impact="need" aria-pressed="false">Kebutuhan resep</button>
+        </div>
+        <table id="revision-diff" class="ingredient-table diff" aria-label="Perubahan jumlah belanja">
+          <thead><tr><th scope="col">Bahan</th><th id="impact-before" scope="col">Beli awal</th><th id="impact-after" scope="col">Beli revisi</th><th scope="col">Selisih</th></tr></thead>
+          <tbody id="revision-diff-rows"></tbody>
+        </table>
+        <p id="impact-evidence" class="impact-evidence" role="status" hidden></p>
+        <div class="revision-actions">
+          <button id="review-revision" class="button primary" type="button" disabled>Tinjau daftar belanja</button>
+          <button id="edit-stock-answers" class="text-button" type="button" hidden>Ubah jawaban stok</button>
+          <button id="discard-revision" class="text-button" type="button">Buang draf</button>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="hasil" class="plan" aria-labelledby="plan-title" tabindex="-1" hidden>
+    <div class="plan-top"><h2 id="plan-title">Rencana belanja</h2><span id="plan-status" class="status"></span></div>
+    <p id="plan-summary" class="summary"></p>
+    <table id="plan-table" class="ingredient-table" aria-label="Kebutuhan dan stok bahan">
+      <thead><tr><th scope="col">Bahan</th><th scope="col">Butuh</th><th scope="col">Stok</th><th scope="col">Jumlah beli</th></tr></thead>
+      <tbody id="plan-rows"></tbody>
+    </table>
+    <details><summary>Lihat langkah agen dan perhitungannya</summary><p id="agent-trace" class="summary"></p><ul id="trace"></ul></details>
+    <div class="plan-actions"><button id="approve" class="button primary" type="button">Setujui dan simpan</button><button id="download" class="button outline" type="button" hidden>Unduh CSV</button><button id="plan-to-purchase" class="button outline" type="button" hidden>Susun pembelian dari daftar ini</button></div>
+    <p id="plan-error" class="plan-error" role="status" hidden></p>
+  </section>
+  <section id="pemasok" class="purchase" aria-labelledby="purchase-title" tabindex="-1">
+    <div class="purchase-header"><div><h2 id="purchase-title">Rencana pembelian</h2><p>Pilih pemasok yang bisa memenuhi kebutuhan sebelum dapur mulai masak.</p></div></div>
+    <div class="purchase-grid">
+      <form id="purchase-form" class="purchase-card">
+        <h3>Kebutuhan bahan</h3>
+        <ul id="purchase-needs" class="purchase-needs"></ul>
+        <button id="purchase-example" class="text-button inline" type="button">Isi beras dan wortel</button>
+        <div class="purchase-fields">
+          <label for="purchase-deadline">Batas tiba<input id="purchase-deadline" type="time" value="07:00" required></label>
+          <label for="purchase-budget">Anggaran (Rp)<input id="purchase-budget" type="number" min="1" max="100000000" step="1" value="50000" required></label>
+          <label for="purchase-priority">Prioritas<select id="purchase-priority"><option value="cost">Biaya terendah</option><option value="arrival">Tiba paling awal</option></select></label>
+        </div>
+        <fieldset class="purchase-suppliers"><legend>Tandai pemasok kehabisan stok</legend><div id="purchase-switches"></div></fieldset>
+        <details><summary>Lihat penawaran dan ongkir</summary><ul id="purchase-supply"></ul></details>
+        <div class="purchase-actions"><button id="purchase-run" class="button primary" type="submit">Susun rencana pembelian</button></div>
+        <p id="purchase-message" class="purchase-hints" role="status" hidden></p>
+      </form>
+      <section id="purchase-result-card" class="purchase-card purchase-result-card" aria-labelledby="purchase-result-title">
+        <h3 id="purchase-result-title">Usulan pembelian</h3>
+        <p id="purchase-empty" class="purchase-note">Ubah jam tiba, anggaran, atau stok pemasok untuk melihat rencana yang tersedia.</p>
+        <div id="purchase-result" hidden>
+          <p id="purchase-result-provider" class="revision-mode"></p>
+          <div id="purchase-highlight" class="purchase-highlight" hidden><strong id="purchase-total"></strong><span id="purchase-arrival"></span></div>
+          <p id="purchase-previous" class="purchase-note" hidden></p>
+          <p id="purchase-evidence" class="purchase-note"></p>
+          <div id="purchase-block" class="purchase-block" hidden><p id="purchase-block-text"></p><div class="purchase-actions"><button id="purchase-adjust" class="button outline" type="button" hidden></button></div></div>
+          <table id="purchase-table" class="ingredient-table purchase-table" aria-label="Rincian usulan pembelian" hidden>
+            <thead><tr><th scope="col">Bahan dan pemasok</th><th scope="col">Dibeli</th><th scope="col">Biaya</th></tr></thead>
+            <tbody id="purchase-lines"></tbody>
+          </table>
+          <details id="purchase-alternatives" hidden><summary>Bandingkan rencana lain</summary><ul id="purchase-options"></ul></details>
+          <details><summary>Lihat langkah pengambilan keputusan</summary><ol id="purchase-steps"></ol></details>
+          <div class="purchase-actions"><button id="purchase-approve" class="button primary" type="button" hidden>Setujui draf pembelian</button><button id="purchase-download" class="button outline" type="button" hidden>Unduh draf CSV</button></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  </div>
+  <footer><span>StokSiap · Belanja katering</span><span id="agent-mode">Mode lokal</span></footer>
+</main>
+    </div>
+<nav class="phone-nav" aria-label="Navigasi aplikasi">
+  <a href="#tujuan">Agen</a><a href="#katalog">Menu</a><a href="#pesanan">Pesanan</a><a href="#stock">Stok</a><a href="#pemasok">Belanja</a>
+</nav>
+  </div>
+</div>
+<dialog id="recipe" aria-labelledby="recipe-title">
+  <div id="recipe-photo" class="dish-photo" aria-hidden="true"></div>
+  <div class="modal-body">
+    <h2 id="recipe-title"></h2>
+    <p class="muted">Bahan untuk satu porsi</p>
+    <ul id="recipe-list"></ul>
+    <form class="modal-actions" method="dialog"><button class="button outline">Tutup</button><button id="modal-add" class="button primary" type="button">Tambah ke pesanan</button></form>
+  </div>
+</dialog>
+<dialog id="stock-account" class="account-panel" aria-labelledby="stock-account-title">
+  <h2 id="stock-account-title">Akun StokSiap</h2>
+  <p id="stock-account-description" role="status">Masuk agar stok tersedia di perangkat lain.</p>
+  <div class="account-actions">
+    <button id="stock-signin" type="button" class="button primary">Masuk dengan Google</button>
+    <button id="stock-import" type="button" class="button outline" hidden>Salin stok dari browser</button>
+    <button id="stock-retry" type="button" class="button outline" hidden>Sinkronkan stok</button>
+    <button id="stock-signout" type="button" class="button outline" hidden>Keluar</button>
+  </div>
+  <form method="dialog" class="modal-actions"><button class="button outline">Tutup</button></form>
+</dialog>
+<script src="StokSiap-Android.js" defer></script>
+<script src="StokSiap-Akun.js" defer></script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

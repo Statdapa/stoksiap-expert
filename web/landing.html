@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#351f2f">
+  <link rel="icon" href="StokSiap-Icon-192.png" type="image/png">
+  <link rel="manifest" href="StokSiap.webmanifest">
+  <meta name="description" content="Agen AI untuk dapur katering. StokSiap membaca revisi pesanan, mengecek stok, dan menyusun ulang belanja.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StokSiap">
+  <meta property="og:title" content="Pesanan berubah? Agen AI menyusun ulang belanjamu.">
+  <meta property="og:description" content="StokSiap membaca revisi pesanan katering, mengecek stok, dan mencari pemasok pengganti. Pemilik dapur yang menyetujui.">
+  <meta property="og:image" content="https://stoksiap-expert.vercel.app/StokSiap-Pratinjau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>@@PAGE_TITLE@@</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #211820; --panel: #362531; --line: #5c4858; --ink: #fff8f1;
+      --quiet: #e0ceda; --accent: #d9f493; --dark: #281c26; --paper: #f8f3e9;
+      font: 16px/1.5 'Segoe UI', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; color: var(--ink); background: var(--page); }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #e5fbbc; outline-offset: 4px; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    .wrap { width: min(1200px, calc(100% - 72px)); margin-inline: auto; }
+    .skip { position: absolute; top: 8px; left: 8px; transform: translateY(-140%); padding: 8px; color: var(--dark); background: var(--paper); z-index: 3; }
+    .skip:focus { transform: translateY(0); }
+    header { position: sticky; inset: 0 0 auto; z-index: 2; background: var(--page); border-bottom: 1px solid #413340; }
+    header .wrap { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: clamp(10px, 2vw, 26px); min-height: 72px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 8px; font-size: 1.37rem; font-weight: 780; letter-spacing: -.057em; text-decoration: none; }
+    .mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; color: #382638; background: var(--accent); }
+    .mark::after { content: ''; width: 13px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(-45deg); }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(10px, 2vw, 24px); }
+    nav a { color: var(--quiet); font-size: .9rem; font-weight: 650; text-decoration: none; white-space: nowrap; padding: 3px 0; border-bottom: 2px solid transparent; }
+    nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); }
+    nav a:hover, footer a:hover { text-decoration: underline; }
+    .language { display: inline-flex; gap: 2px; justify-self: end; border: 1px solid var(--line); border-radius: 22px; padding: 3px; }
+    .language button { border: 0; border-radius: 18px; min-width: 35px; min-height: 33px; cursor: pointer; font: 700 .8rem 'Segoe UI', Arial, sans-serif; color: var(--quiet); background: transparent; }
+    .language button[aria-pressed="true"] { color: var(--dark); background: var(--accent); }
+    main.wrap { display: flex; flex-direction: column; gap: 16px; flex: 1; padding-top: 14px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); align-items: center; gap: clamp(20px, 5.5vw, 71px); padding: clamp(24px, 5.3vw, 76px); border: 1px solid #604954; border-radius: 24px 24px 64px 24px; background: radial-gradient(ellipse at 2% 2%, #523648 0, transparent 59%), var(--panel); }
+    .hero h1 { max-width: 14ch; font-size: clamp(2.7rem, 4.7vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; font-weight: 790; text-wrap: balance; }
+    .hero-intro { max-width: 36ch; margin: 16px 0 22px; color: var(--quiet); font-size: clamp(1rem, 1.45vw, 1.17rem); }
+    .primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; color: #2a361b; background: var(--accent); font-weight: 760; text-decoration: none; }
+    .primary:hover { background: #ecfbc7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-actions { align-items: center; gap: 10px 18px; }
+    .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+    .hero-note { margin-top: 12px; color: var(--quiet); font-size: .88rem; }
+    .home { display: grid; gap: clamp(44px, 7vw, 88px); padding-bottom: clamp(36px, 5vw, 64px); }
+    .home h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
+    .band { padding-inline: clamp(0px, 5.3vw, 76px); }
+    .band-intro { margin-top: 10px; max-width: 58ch; color: var(--quiet); }
+    .problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px clamp(24px, 5vw, 64px); }
+    .message { padding: 18px 20px; border-radius: 18px 18px 18px 4px; color: var(--dark); background: var(--paper); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.45; }
+    .message span { display: block; margin-bottom: 4px; color: #634e5c; font-size: .82rem; }
+    .impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .impact dt { color: var(--quiet); font-size: .85rem; line-height: 1.35; }
+    .impact dd { font-size: 1.45rem; font-weight: 760; letter-spacing: -.03em; color: var(--accent); }
+    .impact div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: flow; }
+    .flow li { counter-increment: flow; padding-top: 14px; border-top: 2px solid var(--accent); }
+    .flow li::before { content: counter(flow); color: var(--accent); font-weight: 760; }
+    .flow h3 { margin-top: 2px; font-size: 1.08rem; }
+    .flow p { margin-top: 4px; color: var(--quiet); }
+    .replan { padding: clamp(22px, 5.3vw, 76px); border-radius: 24px 24px 64px 24px; color: var(--dark); background: var(--paper); }
+    .replan .band-intro { color: #5b4755; }
+    .swap { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px clamp(12px, 2.5vw, 30px); margin-top: 24px; }
+    .swap article { padding: clamp(14px, 2vw, 22px); border: 1px solid #d9cccd; border-radius: 12px; }
+    .swap article:last-child { border-color: #b9cb8a; background: #eaf1d6; }
+    .swap .state { font-size: .85rem; font-weight: 700; color: #96421f; }
+    .swap article:last-child .state { color: #3d5423; }
+    .swap h3 { margin-top: 2px; font-size: 1.15rem; }
+    .swap .price { font-size: clamp(1.75rem, 3.4vw, 2.7rem); line-height: 1.2; font-weight: 780; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .swap article:first-child .price { color: #6b5763; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .swap .arrow { width: 26px; height: 2px; background: currentColor; position: relative; }
+    .swap .arrow::after { content: ''; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); }
+    .swap-note { margin-top: 16px; font-weight: 650; }
+    .trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
+    .trust dt { font-weight: 740; }
+    .trust dd { margin-top: 4px; color: var(--quiet); }
+    .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; padding-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); }
+    .receipt { border-radius: 12px 12px 29px 12px; overflow: hidden; color: var(--dark); background: var(--paper); box-shadow: 0 13px 36px #180d195c; }
+    .receipt-photo { position: relative; }
+    .receipt-photo img { display: block; width: 100%; height: clamp(78px, 8.5vw, 113px); object-fit: cover; object-position: 53% 48%; }
+    .receipt-photo figcaption { position: absolute; inset: auto auto 8px 10px; padding: 3px 8px; border-radius: 4px; background: #f8f3e9; color: #382638; font-size: .76rem; font-weight: 720; }
+    .receipt-body { padding: clamp(12px, 2.2vw, 24px); }
+    .receipt-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #ddd2d1; color: #634e5c; font-size: .81rem; }
+    .receipt-meta strong { color: var(--dark); }
+    .portions { margin-bottom: 8px; }
+    .portions span { display: block; color: #634e5c; font-size: .85rem; }
+    .portions strong { display: block; white-space: nowrap; font-size: clamp(1.85rem, 3.6vw, 3.2rem); line-height: 1.12; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+    .receipt h2 { margin-top: 10px; font-size: .98rem; letter-spacing: -.01em; }
+    .receipt dl { margin-top: 5px; }
+    .receipt dl div { display: flex; justify-content: space-between; gap: 7px; padding: 5px 0; border-bottom: 1px solid #ddd2d1; }
+    .receipt dd { text-align: right; font-weight: 750; white-space: nowrap; }
+    .receipt-note { margin-top: 8px; color: #634e5c; font-size: .85rem; }
+    .content-page { padding: clamp(20px, 5vw, 57px); border: 1px solid var(--line); border-radius: 18px 18px 44px 18px; background: radial-gradient(ellipse at 0 0, #513747 0, transparent 59%), var(--panel); }
+    .content-page h1 { font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -.05em; line-height: 1.16; }
+    .section-intro { margin-top: 12px; color: var(--quiet); max-width: 64ch; }
+    .guide-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 11px; margin-top: 18px; }
+    .guide-grid article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(13px, 2.5vw, 22px); border-radius: 9px; border: 1px solid var(--line); background: var(--page); }
+    .guide-grid h2 { font-size: 1.08rem; }
+    .guide-grid p { margin: 5px 0 13px; max-width: 46ch; color: var(--quiet); }
+    .guide-grid ol { margin: 0 0 13px; padding-left: 20px; color: var(--quiet); }
+    .guide-grid li + li { margin-top: 4px; }
+    .guide-grid a { margin-top: auto; }
+    .secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 13px; border: 1px solid #9c8094; border-radius: 8px; font-weight: 720; text-decoration: none; }
+    .secondary:hover { background: #533d4c; }
+    .how ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 18px 0; }
+    .how li { border: 1px solid var(--line); padding: 13px; background: var(--page); border-radius: 8px; }
+    .how h2 { color: var(--accent); font-size: 1rem; }
+    .how p { margin-top: 2px; color: var(--quiet); }
+    .how .section-intro { margin-top: 12px; }
+    .calculation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 18px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; padding: clamp(13px, 2.2vw, 22px); background: var(--page); }
+    .calculation-bar { display: flex; height: 21px; overflow: hidden; background: #dcbf82; border-radius: 5px; }
+    .calculation-bar span { width: 62.5%; background: var(--accent); }
+    .calculation-labels { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .85rem; }
+    .calculation-labels span { color: var(--quiet); }
+    .calculation-labels strong { color: var(--accent); }
+    .calculation-labels div:nth-child(2) strong { color: #f0cf99; }
+    .faq-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr); gap: 13px; align-items: start; margin-top: 14px; }
+    .faq details { max-width: 75ch; margin-top: 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+    .faq details:first-of-type { margin-top: 0; }
+    .faq summary { cursor: pointer; padding: 10px 12px; font-weight: 680; }
+    .faq summary::marker { color: var(--accent); }
+    .faq p { max-width: 72ch; padding: 0 12px 10px; color: var(--quiet); }
+    .support-card { padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+    .support-card h2 { font-size: 1.05rem; }
+    .support-card p { padding: 5px 0 11px; }
+    footer .footer-links { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 11px; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding: 12px 0 20px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .85rem; }
+    footer a { white-space: nowrap; text-decoration: none; }
+    .how .guide-grid { margin: 0 0 16px; }
+    .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 960px) {
+      .flow, .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 32px); }
+      .problem, .trust { grid-template-columns: 1fr; }
+      .trust { gap: 16px; }
+      .hero { gap: 16px; }
+    }
+    @media (max-width: 620px) {
+      header .wrap { grid-template-columns: 1fr auto; min-height: 58px; padding-block: 6px; gap: 2px 9px; }
+      nav { grid-row: 2; grid-column: 1 / -1; gap: 2px 12px; }
+      nav a { font-size: .83rem; }
+      .hero { grid-template-columns: 1fr; border-radius: 13px 13px 32px 13px; padding: 19px; }
+      .hero h1 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
+      .flow { grid-template-columns: 1fr; gap: 18px; }
+      .swap { grid-template-columns: 1fr; }
+      .swap .arrow { justify-self: center; transform: rotate(90deg); margin-block: 8px; }
+      .replan { padding: 22px 18px; border-radius: 13px 13px 32px 13px; }
+      .hero-intro { margin: 9px 0 15px; }
+      .receipt-body { padding: 12px 14px; }
+      .guide-grid, .how ol, .calculation, .faq-layout { grid-template-columns: 1fr; gap: 8px; }
+      footer { align-items: flex-start; flex-direction: column; }
+      footer .footer-links { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body data-page="@@PAGE@@">
+  <a class="skip" href="#main" data-text="skip">Ke konten utama</a>
+  <header>
+    <div class="wrap">
+      <a class="wordmark" href="StokSiap-Beranda.html" data-page-link><span class="mark" aria-hidden="true"></span>StokSiap</a>
+      <nav id="navigation" aria-label="Navigasi utama" data-label="navigation">
+        <a href="StokSiap-Beranda.html" data-page-link data-nav="home" data-text="navHome">Beranda</a>
+        <a href="StokSiap-Mulai.html" data-page-link data-nav="start" data-text="navStart">Mulai</a>
+        <a href="StokSiap-Cara-Kerja.html" data-page-link data-nav="how" data-text="navHow">Cara kerja</a>
+        <a href="StokSiap-FAQ.html" data-page-link data-nav="faq" data-text="navFaq">FAQ</a>
+        <a href="StokSiap-Tentang.html" data-page-link data-nav="about" data-text="navAbout">Tentang</a>
+      </nav>
+      <div class="language" role="group" aria-label="Pilih bahasa" data-label="language">
+        <button type="button" data-language="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <!-- page:home -->
+    <section id="home" class="home" aria-labelledby="page-title">
+      <div class="hero">
+        <div>
+          <h1 id="page-title" data-text="heroTitle">Pesanan berubah? Agen AI menyusun ulang belanjamu.</h1>
+          <p class="hero-intro" data-text="heroIntro">Kirim pesan revisi dari pelanggan katering. StokSiap mengecek stok, menghitung kekurangan, dan mencari pemasok yang masih masuk anggaran.</p>
+          <div class="hero-actions">
+            <a class="primary" href="StokSiap-Katalog.html#tujuan" data-app-link data-text="goalButton">Buka StokSiap</a>
+            <a class="text-link" href="StokSiap-Katalog.html?mulai=kt-080#tujuan" data-app-link data-text="watchButton">Lihat agen bekerja</a>
+          </div>
+          <p class="hero-note" data-text="heroNote">Tanpa akun. Langsung bisa dipakai di ponsel dan laptop.</p>
+        </div>
+        <aside class="receipt" aria-labelledby="receipt-title">
+          <figure class="receipt-photo">
+            <img src="@@HERO_IMAGE@@" alt="" width="1120" height="756" fetchpriority="high">
+            <figcaption data-text="receiptCaption">Pesanan besok</figcaption>
+          </figure>
+          <div class="receipt-body">
+            <p class="receipt-meta"><strong data-text="caseTitle">KT-080 · Katering rapat kantor</strong><span data-text="caseTime">Besok · 11.30 WIB</span></p>
+            <p class="portions"><span data-text="receiptOrder">Porsi awal → revisi pelanggan</span><strong data-text="receiptPortions">80 → 90 porsi</strong></p>
+            <h2 id="receipt-title" data-text="receiptTitle">Kekurangan bahan setelah revisi</h2>
+            <dl><div><dt data-text="rice">Beras</dt><dd data-text="riceWeight">1,25 kg</dd></div><div><dt data-text="carrots">Wortel</dt><dd>150 g</dd></div></dl>
+            <p class="receipt-note" data-text="receiptNote">Dihitung dari stok wortel 250 g di dapur.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="band problem">
+        <div>
+          <h2 data-text="problemTitle">Satu pesan bisa mengubah seluruh belanja.</h2>
+          <p class="band-intro" data-text="problemBody">Saat pelanggan mengganti porsi, dapur harus menghitung ulang bahan, memeriksa stok, lalu memastikan biaya dan jadwal pemasok masih cocok.</p>
+        </div>
+        <div>
+          <p class="message"><span data-text="messageLabel">Pesan pelanggan</span><b data-text="messageBody">Tambahkan 20 risoles dan kurangi 10 nasi rendang. Stok wortel belum dicek.</b></p>
+          <dl class="impact"><div><dt data-text="impactPortions">porsi setelah revisi</dt><dd>90</dd></div><div><dt data-text="impactIngredients">bahan dicek ulang</dt><dd>12</dd></div><div><dt data-text="impactBuy">bahan perlu dibeli</dt><dd>2</dd></div></dl>
+        </div>
+      </div>
+      <div class="band">
+        <h2 data-text="flowTitle">Agen mengerjakan urutannya. Kamu yang memutuskan.</h2>
+        <ol class="flow">
+          <li><h3 data-text="flowRead">Membaca pesan</h3><p data-text="flowReadBody">AI mengubah kalimat pelanggan menjadi perubahan menu dan porsi.</p></li>
+          <li><h3 data-text="flowAsk">Bertanya soal stok</h3><p data-text="flowAskBody">Kalau stok belum diketahui, agen bertanya dulu sebelum menghitung.</p></li>
+          <li><h3 data-text="flowCompare">Membandingkan pemasok</h3><p data-text="flowCompareBody">Harga, ongkir, isi kemasan, dan jam tiba dicek terhadap batasmu.</p></li>
+          <li><h3 data-text="flowApprove">Menunggu persetujuan</h3><p data-text="flowApproveBody">Daftar belanja baru bisa diunduh setelah kamu menyetujui draf.</p></li>
+        </ol>
+      </div>
+      <div class="replan">
+        <h2 data-text="replanTitle">Pemasok habis? Rencananya ikut berubah.</h2>
+        <p class="band-intro" data-text="replanBody">Pasar Pagi kehabisan stok menjelang belanja. Agen mencari pengganti dengan anggaran Rp50.000 dan batas tiba 07.00 WIB yang sama.</p>
+        <div class="swap">
+          <article><p class="state" data-text="swapOut">Stok habis</p><h3>Pasar Pagi</h3><p class="price" data-text="swapOutPrice">Rp39.000</p><p data-text="swapOutTime">Tiba 06.30 WIB</p></article>
+          <span class="arrow" aria-hidden="true"></span>
+          <article><p class="state" data-text="swapIn">Rencana baru</p><h3>Gudang Dapur</h3><p class="price" data-text="swapInPrice">Rp45.000</p><p data-text="swapInTime">Tiba 06.50 WIB</p></article>
+        </div>
+        <p class="swap-note" data-text="swapNote">Masih sisa Rp5.000 dan tiba 10 menit sebelum batas.</p>
+      </div>
+      <div class="band">
+        <h2 data-text="trustTitle">Angkanya bisa diperiksa</h2>
+        <dl class="trust">
+          <div><dt data-text="trustCode">Dihitung oleh kode</dt><dd data-text="trustCodeBody">AI membaca maksud pesan. Jumlah bahan dan biaya dihitung dari resep, stok, dan penawaran pemasok.</dd></div>
+          <div><dt data-text="trustSteps">Langkahnya terlihat</dt><dd data-text="trustStepsBody">Panel Aktivitas agen menampilkan apa yang diperiksa pada setiap putaran.</dd></div>
+          <div><dt data-text="trustData">Kendali tetap di kamu</dt><dd data-text="trustDataBody">Aplikasi tidak memesan atau membayar apa pun. Kamu yang menyetujui daftar belanjanya.</dd></div>
+        </dl>
+      </div>
+      <div class="band">
+        <div class="closing">
+          <a class="primary" href="StokSiap-Katalog.html#tujuan" data-app-link data-text="goalButton">Buka StokSiap</a>
+        </div>
+      </div>
+    </section>
+    <!-- /page:home -->
+    <!-- page:start -->
+    <section id="mulai" class="content-page guide" aria-labelledby="start-title">
+      <h1 id="start-title" data-text="startTitle">Mulai pakai StokSiap</h1>
+      <p class="section-intro" data-text="startIntro">Mulai dari agen AI, atau pakai tiap bagian sendiri.</p>
+      <div class="guide-grid">
+        <article>
+          <h2 data-text="startAgent">Pakai agen AI</h2>
+          <p data-text="startAgentBody">Pesanan KT-080 sudah menunggu di kotak masuk. Agen membaca revisinya dan menyusun belanja.</p>
+          <ol><li data-text="agentStep1">Klik Proses revisi, lalu jawab pertanyaan stok wortel.</li><li data-text="agentStep2">Lihat pemasok dan total belanja yang diusulkan.</li><li data-text="agentStep3">Kalau pemasok habis, klik Pemasok habis dan setujui rencana barunya.</li></ol>
+          <a class="primary" href="StokSiap-Katalog.html#tujuan" data-app-link data-text="goalButton">Buka StokSiap</a>
+        </article>
+        <article>
+          <h2 data-text="startSample">Periksa pesan pelanggan</h2>
+          <p data-text="startSampleBody">Cocokkan pesan revisi dengan pesanan KT-080 yang berisi 80 porsi sebelum mengubah apa pun.</p>
+          <ol><li data-text="sampleStep1">Buka pesanan dan klik Periksa revisi.</li><li data-text="sampleStep2">Pilih stok wortel 0,25 kg, lalu konfirmasi.</li><li data-text="sampleStep3">Tinjau daftar belanja untuk 90 porsi.</li></ol>
+          <a class="secondary" href="StokSiap-Katalog.html?revisi=kt-080#revisi" data-app-link data-text="demoButton">Periksa revisi</a>
+        </article>
+        <article>
+          <h2 data-text="startCatalog">Susun dari katalog</h2>
+          <p data-text="startCatalogBody">Buat pesanan sendiri dari sembilan menu yang tersedia.</p>
+          <ol><li data-text="catalogStep1">Tambahkan menu dan sesuaikan jumlah porsinya.</li><li data-text="catalogStep2">Cek stok bahan yang dipakai.</li><li data-text="catalogStep3">Klik Susun daftar belanja untuk melihat hasilnya.</li></ol>
+          <a class="secondary" href="StokSiap-Katalog.html#katalog" data-app-link data-text="catalogButton">Buka katalog</a>
+        </article>
+        <article>
+          <h2 data-text="startPurchase">Bandingkan pemasok</h2>
+          <p data-text="startPurchaseBody">Susun pembelian dengan anggaran Rp50.000 dan batas tiba pukul 07.00. Kalau Pasar Pagi habis, tandai dan rencananya disusun ulang.</p>
+          <a class="secondary" href="StokSiap-Katalog.html#pemasok" data-app-link data-text="purchaseButton">Susun pembelian</a>
+        </article>
+      </div>
+    </section>
+    <!-- /page:start -->
+    <!-- page:how -->
+    <section id="alur" class="content-page how" aria-labelledby="flow-title">
+      <h1 id="flow-title" data-text="navHow">Cara kerja</h1>
+      <p class="section-intro" data-text="howIntro">Agen AI membaca pesan pelanggan dan memilih langkah berikutnya. Semua angka dihitung oleh kode, dan kamu yang menyetujui hasilnya.</p>
+      <ol>
+        <li><h2 data-text="stepMessage">Baca pesan</h2><p data-text="stepMessageBody">AI menyusun draf perubahan menu dan porsi dari pesan pelanggan.</p></li>
+        <li><h2 data-text="stepStock">Konfirmasi stok</h2><p data-text="stepStockBody">Agen menanyakan stok yang belum diketahui, lalu menghitung kekurangan tiap bahan.</p></li>
+        <li><h2 data-text="stepSupplier">Pilih pemasok</h2><p data-text="stepSupplierBody">Tiga pemasok dibandingkan. Kalau satu habis, rencana disusun ulang.</p></li>
+        <li><h2 data-text="stepApprove">Setujui draf</h2><p data-text="stepApproveBody">Periksa jumlah dan biayanya, lalu setujui. StokSiap membuat pesanan pembelian dan pesan untuk pemasok. Kamu yang mengirimnya.</p></li>
+      </ol>
+      <div class="guide-grid">
+        <article><h2 data-text="roleAi">Tugas AI</h2><p data-text="roleAiBody">Memahami kalimat bebas, bertanya saat informasinya kurang, dan memanggil fungsi untuk memeriksa pesanan, stok, serta pemasok.</p></article>
+        <article><h2 data-text="roleCode">Tugas kode</h2><p data-text="roleCodeBody">Menghitung kebutuhan dari resep, memilih kemasan, menjumlahkan biaya dan ongkir, serta menolak rencana yang melewati anggaran atau jam tiba.</p></article>
+      </div>
+      <div class="calculation">
+        <div><h2 data-text="calculationTitle">Dari kebutuhan ke jumlah beli</h2><p data-text="calculationBody">Tambahan 20 risoles membutuhkan 400 g wortel. Dengan stok 250 g, selisih yang perlu dibeli adalah 150 g.</p></div>
+        <div>
+          <div class="calculation-bar" aria-hidden="true"><span></span></div>
+          <dl class="calculation-labels"><div><dt><span data-text="inStock">Stok tersedia</span></dt><dd><strong>250 g</strong></dd></div><div><dt><span data-text="buyMore">Perlu dibeli</span></dt><dd><strong>150 g</strong></dd></div></dl>
+        </div>
+      </div>
+      <div class="page-actions">
+        <a class="primary" href="StokSiap-Katalog.html#tujuan" data-app-link data-text="goalButton">Buka StokSiap</a>
+        <a class="secondary" href="StokSiap-Katalog.html#pemasok" data-app-link data-text="purchaseButton">Susun pembelian</a>
+      </div>
+    </section>
+    <!-- /page:how -->
+    <!-- page:faq -->
+    <section id="faq" class="content-page faq" aria-labelledby="faq-title">
+      <h1 id="faq-title" data-text="faqTitle">Pertanyaan umum</h1>
+      <div class="faq-layout">
+        <div>
+          <details><summary data-text="faqAccount">Perlu akun untuk memakai StokSiap?</summary><p data-text="faqAccountBody">Tidak perlu. Buka StokSiap dan agen langsung bisa dipakai. Stok dapurmu disimpan di browser yang sama.</p></details>
+          <details><summary data-text="faqWrong">Bagaimana kalau AI salah memahami pesan?</summary><p data-text="faqWrongBody">Hasilnya selalu berupa draf, jadi kamu bisa memeriksa perubahan porsi sebelum menyetujui. Kalau pesannya kurang jelas, agen bertanya lagi. AI tidak menghitung angka; jumlah dan biaya berasal dari kode.</p></details>
+          <details><summary data-text="faqOffline">Apa yang terjadi saat AI sedang tidak tersedia?</summary><p data-text="faqOfflineBody">Agen memakai aturan terstruktur untuk perubahan yang dikenali dan menampilkan label Mode cadangan. Jawaban chat bisa lebih terbatas.</p></details>
+          <details><summary data-text="faqMissing">Bagaimana kalau stok belum diketahui?</summary><p data-text="faqMissingBody">Masukkan jumlah stok yang benar saat diminta. Draf sudah menampilkan bahan yang bisa dihitung, lalu memperbarui jumlah beli setelah stok dikonfirmasi.</p></details>
+          <details><summary data-text="faqChange">Kapan pesanan aktif berubah?</summary><p data-text="faqChangeBody">Pesanan aktif diperbarui saat kamu memilih Setujui revisi dan simpan. Kamu bisa meninjau jumlah beli atau membuang draf sebelum itu.</p></details>
+          <details><summary data-text="faqStorage">Di mana hasil belanja tersimpan?</summary><p data-text="faqStorageBody">Pesanan pembelian dan hasil yang disetujui disimpan di browser yang kamu pakai. Unduh CSV untuk membuka daftar belanja di perangkat lain.</p></details>
+          <details><summary data-text="faqLanguage">Bahasa apa yang tersedia?</summary><p data-text="faqLanguageBody">Bahasa Indonesia dan Inggris. Pilihan ID atau EN di bagian atas berlaku untuk semua halaman dan aplikasi, termasuk chat dengan agen.</p></details>
+        </div>
+        <aside class="support-card" aria-labelledby="support-title">
+          <h2 id="support-title" data-text="faqHelp">Baru pertama memakai StokSiap?</h2>
+          <p data-text="faqHelpBody">Panduan mulai menunjukkan cara memakai agen, menyusun pesanan, dan mengunduh hasilnya.</p>
+          <a class="secondary" href="StokSiap-Mulai.html" data-page-link data-text="startGuide">Buka panduan mulai</a>
+        </aside>
+      </div>
+    </section>
+    <!-- /page:faq -->
+    <!-- page:about -->
+    <section id="tentang" class="content-page about" aria-labelledby="about-title">
+      <h1 id="about-title" data-text="aboutTitle">Tentang StokSiap</h1>
+      <div class="guide-grid">
+        <article><h2 data-text="aboutKitchen">Untuk dapur katering</h2><p data-text="aboutBody">Pelanggan katering bisa mengubah porsi setelah belanja direncanakan. StokSiap membantu pemilik dapur kecil menyusun ulang belanja itu tanpa menghitung semuanya dari awal.</p></article>
+        <article><h2 data-text="aboutTechnology">AI dan perhitungan belanja</h2><p data-text="aboutAgent">Agen memakai model bahasa lewat Groq untuk membaca pesan revisi. StokSiap menghitung kebutuhan dari resep dan stok yang kamu konfirmasi. Persetujuan akhir ada di pemilik dapur.</p><a class="secondary" href="StokSiap-Cara-Kerja.html" data-page-link data-text="navHow">Cara kerja</a></article>
+        <article><h2 data-text="aboutDataTitle">Data di versi ini</h2><p data-text="aboutDataBody">Menu, resep, pesanan awal, dan data ketiga pemasok (nama, harga, ongkir, stok, dan jadwal) adalah data simulasi yang kami siapkan. StokSiap belum terhubung ke pemasok sungguhan, dan tidak memesan, menjadwalkan kiriman, atau membayar apa pun.</p></article>
+        <article><h2 data-text="aboutPrivacyTitle">Privasi</h2><p data-text="aboutPrivacyBody">Stok tamu disimpan di browser. Saat kamu mengirim pesan, server menerima pesan, riwayat chat terbaru, pesanan, dan stok yang diperlukan. Saat Groq dipakai, konteks yang diperlukan dikirim ke Groq. Jika akun diaktifkan dan kamu masuk, stok akun disimpan di Supabase. Jangan tulis nama, nomor telepon, atau alamat pelanggan di chat.</p></article>
+        <article><h2 data-text="aboutNextTitle">Langkah berikutnya</h2><p data-text="aboutNextBody">Membandingkan cara manual dan StokSiap pada pesanan katering nyata, dari waktu, biaya, sampai bahan terbuang. Pengukurannya belum dilakukan, jadi kami belum mengklaim penghematan.</p></article>
+      </div>
+    </section>
+    <!-- /page:about -->
+    <footer>
+      <span data-text="footerText">StokSiap · Perencanaan belanja katering</span>
+      <div class="footer-links" role="group" aria-label="Tautan halaman" data-label="footerLinks">
+        <a href="StokSiap-Beranda.html" data-page-link data-text="navHome">Beranda</a><a href="StokSiap-Mulai.html" data-page-link data-text="navStart">Mulai</a><a href="StokSiap-Cara-Kerja.html" data-page-link data-text="navHow">Cara kerja</a><a href="StokSiap-FAQ.html" data-page-link data-text="navFaq">FAQ</a><a href="StokSiap-Tentang.html" data-page-link data-text="navAbout">Tentang</a>
+        <a href="StokSiap-Katalog.html#katalog" data-app-link data-text="catalogButton">Buka katalog</a>
+      </div>
+    </footer>
+  </main>
+  <script src="StokSiap-Android.js" defer></script>
+  <script>
+    const english = {
+      pageTitles: { home: 'StokSiap | Update Your Shopping List When Orders Change', start: 'Get Started | StokSiap', how: 'How It Works | StokSiap', faq: 'FAQ | StokSiap', about: 'About | StokSiap' },
+      description: 'An AI agent for catering kitchens. StokSiap reads order changes, checks stock, and replans the shopping.',
+      skip: 'Skip to main content', navigation: 'Main navigation', language: 'Choose a language', footerLinks: 'Page links',
+      navHome: 'Home', navStart: 'Get Started', navHow: 'How It Works', navFaq: 'FAQ', navAbout: 'About',
+      heroTitle: 'Order changed? An AI agent replans your shopping.',
+      heroIntro: 'Send a catering customer’s change request. StokSiap checks stock, works out what is missing, and finds a supplier that still fits the budget.',
+      goalButton: 'Open StokSiap', watchButton: 'See the agent at work', demoButton: 'Check a revision', catalogButton: 'Open the catalog',
+     
+      caseTitle: 'KT-080 · Office meeting catering', caseTime: 'Tomorrow · 11:30 a.m. WIB',
+      receiptCaption: 'Tomorrow’s order', receiptOrder: 'Original → revised portions', receiptPortions: '80 → 90 portions',
+      receiptTitle: 'Ingredient shortages after revision', rice: 'Rice', riceWeight: '1.25 kg', carrots: 'Carrots', receiptNote: 'Based on 250 g of carrots in kitchen stock.',
+      startTitle: 'Get started with StokSiap', startIntro: 'Start with the AI agent, or use each part on its own.',
+      startSample: 'Check a customer message', startSampleBody: 'Compare a revision message with order KT-080, which has 80 portions, before changing anything.',
+      sampleStep1: 'Open the order and choose Check revision.', sampleStep2: 'Choose 0.25 kg of carrots in stock and confirm.', sampleStep3: 'Review the shopping list for 90 portions.',
+      startCatalog: 'Build an order from the catalog', startCatalogBody: 'Build your own order from nine available dishes.',
+      catalogStep1: 'Add dishes and adjust portion counts.', catalogStep2: 'Check stock for the ingredients you are using.', catalogStep3: 'Generate the shopping list to see what to buy.',
+      startPurchase: 'Compare suppliers', startPurchaseBody: 'Plan a purchase with a Rp50,000 budget and a 7:00 a.m. deadline. If Pasar Pagi is sold out, mark it and the plan is rebuilt.', purchaseButton: 'Plan a purchase',
+      howIntro: 'The AI agent reads the customer’s message and chooses the next step. Code calculates every number, and you approve the result.',
+      stepMessage: 'Read the message', stepMessageBody: 'AI drafts the changes to dishes and portions from the customer’s message.',
+      stepStock: 'Confirm stock', stepStockBody: 'The agent asks for any missing stock quantity, then calculates each shortage.',
+      stepApprove: 'Approve the draft', stepApproveBody: 'Check the quantities and cost, then approve. StokSiap creates a purchase order and a supplier message. You send it.',
+      calculationTitle: 'From ingredient needs to the shopping list', calculationBody: 'Adding 20 vegetable rolls requires 400 g of carrots. With 250 g in stock, you need to buy 150 g.',
+      inStock: 'In stock', buyMore: 'To buy',
+      faqTitle: 'Frequently asked questions',
+      faqAccount: 'Do I need an account?', faqAccountBody: 'No. Open StokSiap and the agent is ready to use. Your kitchen stock is saved in the same browser.',
+      faqMissing: 'What if I do not know the stock quantity?', faqMissingBody: 'Enter the quantity when prompted. The draft already shows the ingredients it can calculate and updates the shopping list after you confirm the missing stock.',
+      faqChange: 'When does the active order change?', faqChangeBody: 'The active order updates when you approve and save the revision. You can review quantities to buy or discard the draft before then.',
+      faqStorage: 'Where is the shopping list saved?', faqStorageBody: 'Purchase orders and approved results are stored in your browser. Download a CSV to open the shopping list on another device.',
+      faqLanguage: 'Which languages are available?', faqLanguageBody: 'Indonesian and English. The ID or EN choice at the top applies to every page and to the app, including the agent chat.',
+      faqHelp: 'New to StokSiap?', faqHelpBody: 'The setup guide shows how to use the agent, build an order, and download the result.', startGuide: 'Open the getting started guide',
+      aboutTitle: 'About StokSiap', aboutKitchen: 'For catering kitchens', aboutBody: 'Catering customers can change portions after the shopping is planned. StokSiap helps small kitchen owners replan it without recalculating everything from scratch.',
+      aboutTechnology: 'AI and shopping calculations', aboutAgent: 'The agent uses a language model through Groq to read revision messages. StokSiap calculates ingredient needs using recipes and the stock you confirm. The kitchen owner makes the final decision.',
+      aboutDataTitle: 'Data in this version', aboutDataBody: 'The dishes, recipes, starting order, and data for the three suppliers (names, prices, fees, stock, and schedules) are simulated data we prepared. StokSiap is not connected to real suppliers yet, and it does not place orders, schedule deliveries, or make payments.',
+      aboutPrivacyTitle: 'Privacy', aboutPrivacyBody: 'Guest stock is stored in the browser. When you send a message, the server receives the message, recent chat history, and the relevant order and stock. When Groq is used, it receives the context needed for the request. If accounts are enabled and you sign in, account stock is stored in Supabase. Leave customer names, phone numbers, and addresses out of the chat.',
+      heroNote: 'No account needed. Works on your phone and laptop.',
+      problemTitle: 'One message can change the whole shopping list.', problemBody: 'When a customer changes portions, the kitchen has to recalculate ingredients, check stock, and make sure supplier cost and timing still work.',
+      messageLabel: 'Customer message', messageBody: 'Add 20 vegetable rolls and remove 10 beef rendang rice boxes. Carrot stock has not been checked.',
+      impactPortions: 'portions after the change', impactIngredients: 'ingredients rechecked', impactBuy: 'ingredients to buy',
+      flowTitle: 'The agent does the steps. You make the decision.',
+      flowRead: 'Reads the message', flowReadBody: 'AI turns the customer’s words into dish and portion changes.',
+      flowAsk: 'Asks about stock', flowAskBody: 'If a stock quantity is unknown, the agent asks before it calculates.',
+      flowCompare: 'Compares suppliers', flowCompareBody: 'Price, delivery fee, pack size, and arrival time are checked against your limits.',
+      flowApprove: 'Waits for approval', flowApproveBody: 'The shopping list can be downloaded only after you approve the draft.',
+      replanTitle: 'Supplier sold out? The plan changes too.', replanBody: 'Pasar Pagi runs out of stock just before you shop. The agent finds a replacement within the same Rp50,000 budget and 7:00 a.m. WIB deadline.',
+      swapOut: 'Out of stock', swapOutPrice: 'Rp39,000', swapInPrice: 'Rp45,000', swapOutTime: 'Arrives 6:30 a.m. WIB', swapIn: 'New plan', swapInTime: 'Arrives 6:50 a.m. WIB', swapNote: 'Rp5,000 left, arriving 10 minutes before the deadline.',
+      trustTitle: 'Numbers you can check', trustCode: 'Calculated by code', trustCodeBody: 'AI reads what the message means. Ingredient quantities and costs come from recipes, stock, and supplier offers.',
+      trustSteps: 'Visible steps', trustStepsBody: 'The agent activity panel shows what was checked in each round.',
+      trustData: 'You stay in control', trustDataBody: 'The app does not order or pay for anything. You approve the shopping list.',
+      startAgent: 'Use the AI agent', startAgentBody: 'Order KT-080 is waiting in the inbox. The agent reads the revision and plans the shopping.',
+      agentStep1: 'Click Process revision, then answer the carrot stock question.', agentStep2: 'See the suggested supplier and total.', agentStep3: 'If the supplier sells out, click Supplier sold out and approve the new plan.',
+      stepSupplier: 'Choose a supplier', stepSupplierBody: 'Three suppliers are compared. If one runs out, the plan is rebuilt.',
+      roleAi: 'What AI does', roleAiBody: 'Understands free-form messages, asks when information is missing, and calls functions to check orders, stock, and suppliers.',
+      roleCode: 'What code does', roleCodeBody: 'Calculates needs from recipes, picks pack sizes, adds up cost and delivery fees, and rejects plans that miss the budget or arrival time.',
+      faqWrong: 'What if the AI misunderstands a message?', faqWrongBody: 'The result is always a draft, so you can check the portion changes before approving. If the message is unclear, the agent asks again. AI does not calculate the numbers; quantities and costs come from code.',
+      faqOffline: 'What happens when the AI is unavailable?', faqOfflineBody: 'The agent uses structured rules for changes it recognizes and shows a fallback mode label. Chat answers may be more limited.',
+      aboutNextTitle: 'What comes next', aboutNextBody: 'Comparing manual planning with StokSiap on real catering orders, covering time, cost, and wasted ingredients. This has not been measured yet, so we do not claim any savings.',
+      footerText: 'StokSiap · Catering shopping planner'
+    };
+
+    const description = document.querySelector('meta[name="description"]');
+    const original = { title: document.title, description: description.content };
+    const texts = Array.from(document.querySelectorAll('[data-text]'), (element) => ({
+      element, key: element.dataset.text, indonesian: element.textContent
+    }));
+    const labels = Array.from(document.querySelectorAll('[data-label]'), (element) => ({
+      element, key: element.dataset.label, indonesian: element.getAttribute('aria-label')
+    }));
+    const languageButtons = document.querySelectorAll('[data-language]');
+    const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'), (element) => ({ element, path: element.getAttribute('href') }));
+    const appLinks = Array.from(document.querySelectorAll('[data-app-link]'), (element) => ({ element, path: element.getAttribute('href') }));
+    const languageKey = 'stok-siap.home.language';
+    const currentPage = document.body.dataset.page;
+    const pageUrl = new URL(location.href);
+
+    function savedLanguage() {
+      try { return localStorage.getItem(languageKey); } catch { return null; /* The switch still works when storage is unavailable. */ }
+    }
+
+    function setLanguage(language) {
+      const useEnglish = language === 'en';
+      document.documentElement.lang = language;
+      document.title = useEnglish ? english.pageTitles[currentPage] : original.title;
+      description.content = useEnglish ? english.description : original.description;
+      for (const { element, key, indonesian } of texts) element.textContent = useEnglish ? english[key] : indonesian;
+      for (const { element, key, indonesian } of labels) element.setAttribute('aria-label', useEnglish ? english[key] : indonesian);
+      for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      for (const { element, path } of pageLinks) element.setAttribute('href', `${path}?lang=${language}`);
+      // The app starts in Indonesian, so its links only need the language when English is on or saved.
+      const carried = useEnglish || savedLanguage() === 'en';
+      for (const { element, path } of appLinks) element.setAttribute('href', carried ? path.replace(/\.html(\??)/, (_match, query) => `.html?lang=${language}${query && '&'}`) : path);
+    }
+
+    let initialLanguage = savedLanguage() === 'en' ? 'en' : 'id';
+    const languageInLink = pageUrl.searchParams.get('lang');
+    if (languageInLink === 'id' || languageInLink === 'en') initialLanguage = languageInLink;
+    setLanguage(initialLanguage);
+    for (const button of languageButtons) {
+      button.addEventListener('click', () => {
+        const language = button.dataset.language;
+        setLanguage(language);
+        pageUrl.searchParams.set('lang', language);
+        try { history.replaceState(null, '', pageUrl); } catch { /* Navigation links still carry the preference when opened from a local file. */ }
+        try { localStorage.setItem(languageKey, language); } catch { /* The selected language remains active on this page. */ }
+      });
+    }
+  </script>
+</body>
+</html>

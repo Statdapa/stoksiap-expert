@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build.cjs --vercel",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/StokSiap-Demo.html",
+      "destination": "/StokSiap-Beranda.html",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  }
+}
